@@ -18,6 +18,8 @@ export default function AboutSection() {
       </div>
     </div></section>
 
+    <section className="px-4 pb-16 sm:px-5 sm:pb-24"><div className="mx-auto max-w-6xl"><p className="eyebrow text-rust">Founder of</p><div className="mt-5 grid overflow-hidden rounded-xl border border-stone sm:grid-cols-3">{[{n:'Steven Tawfik',d:'Personal brand — AI content, ads & AI video',h:'https://www.instagram.com/steventawfik/'},{n:'Vida AI',d:'AI automation agency',h:'https://getvidaai.com'},{n:'Serenoil',d:'Natural oils e-commerce brand, Egypt',h:'https://www.instagram.com/serenoil/'}].map((v,i)=><a key={v.n} href={v.h} target="_blank" rel="noreferrer" className={`min-h-32 p-5 transition-colors hover:bg-white/40 ${i?'border-t border-stone sm:border-l sm:border-t-0':''}`}><h2 className="font-display text-2xl font-extrabold">{v.n}</h2><p className="mt-2 text-sm text-slate">{v.d}</p><span className="mt-4 inline-block text-sm font-bold text-rust">Visit ↗</span></a>)}</div></div></section>
+
     <section id="experience" className="scroll-mt-20 bg-ink px-4 py-16 text-paper sm:px-5 sm:py-24"><div className="mx-auto max-w-6xl">
       <p className="eyebrow text-amber">Career timeline</p>
       <h2 className="section-title mt-3 text-paper">Building AI systems across products, brands and content.</h2>
