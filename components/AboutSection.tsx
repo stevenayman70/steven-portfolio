@@ -34,7 +34,15 @@ export default function AboutSection() {
 
     <section id="toolkit" className="scroll-mt-20 px-4 py-16 sm:px-5 sm:py-24"><div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[.75fr_1.25fr]">
       <div className="lg:sticky lg:top-24 lg:self-start"><p className="eyebrow text-rust">The system stack</p><h2 className="section-title mt-3">Different tools. <span className="text-rust">One outcome.</span></h2><p className="mt-5 max-w-md text-slate">Technology is selected around the workflow, not the other way around. Each layer has one job and a clear interface.</p><p className="mt-6 font-mono text-[11px] uppercase tracking-[.14em] text-slate">{toolkit.reduce((n, [, items]) => n + items.length, 0)}+ tools across {toolkit.length} layers</p></div>
-      <div className="grid gap-4 sm:grid-cols-2">{toolkit.map(([title, items], i) => <article key={title} className={`rounded-xl border p-6 ${i === 0 ? 'border-ink bg-ink text-paper' : 'border-stone bg-paper'}`}><span className={`font-mono text-[11px] ${i === 0 ? 'text-amber' : 'text-rust'}`}>LAYER / 0{i + 1}</span><h3 className="mt-5 font-display text-xl font-bold">{title}</h3><ul className="mt-4 flex flex-wrap gap-1.5">{items.map(tool => <li key={tool} className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${i === 0 ? 'border-paper/20 text-paper/80' : 'border-stone text-ink/80'}`}>{tool}</li>)}</ul></article>)}</div>
+      <div className="grid items-start gap-3 sm:grid-cols-2">{toolkit.map(([title, items], i) => {
+        const pill = `rounded-full border px-2.5 py-1 text-xs font-semibold ${i === 0 ? 'border-paper/20 text-paper/80' : 'border-stone text-ink/80'}`;
+        const top = items.slice(0, 3), rest = items.slice(3);
+        return <article key={title} tabIndex={0} aria-label={`${title}: ${items.join(', ')}`} className={`group relative cursor-default rounded-xl border p-4 outline-none transition duration-300 hover:z-10 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_20px_50px_rgba(27,38,50,.18)] focus:z-10 focus:scale-[1.03] focus:shadow-[0_20px_50px_rgba(27,38,50,.18)] ${i === 0 ? 'border-ink bg-ink text-paper' : 'border-stone bg-paper hover:border-rust/60'}`}>
+          <div className="flex items-center justify-between gap-3"><h3 className="font-display text-base font-bold">{title}</h3><span className={`font-mono text-[10px] ${i === 0 ? 'text-amber' : 'text-rust'}`}>0{i + 1}</span></div>
+          <ul className="mt-3 flex flex-wrap gap-1.5">{top.map(tool => <li key={tool} className={pill}>{tool}</li>)}{rest.length > 0 && <li className={`rounded-full px-2.5 py-1 text-xs font-bold transition-opacity group-hover:hidden group-focus:hidden ${i === 0 ? 'bg-amber text-ink' : 'bg-rust text-paper'}`}>+{rest.length} more</li>}</ul>
+          {rest.length > 0 && <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 group-hover:grid-rows-[1fr] group-focus:grid-rows-[1fr]"><ul className="flex flex-wrap gap-1.5 overflow-hidden pt-0 opacity-0 transition-opacity duration-300 group-hover:pt-1.5 group-hover:opacity-100 group-focus:pt-1.5 group-focus:opacity-100">{rest.map(tool => <li key={tool} className={pill}>{tool}</li>)}</ul></div>}
+        </article>;
+      })}</div>
     </div></section>
   </>;
 }

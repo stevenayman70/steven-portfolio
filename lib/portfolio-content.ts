@@ -78,11 +78,12 @@ export const roles = [
   { period: '2020 — Present', title: 'AI & Technology Content Creator', company: 'Steven Tawfik · YouTube', meta: 'Independent creator', copy: 'Create technical videos and tutorials about AI tools, Claude AI, Claude Code and practical technology workflows.', current: true },
 ];
 
+// First three tools per layer are shown on the compact card; the rest appear on hover.
 export const toolkit: [string, string[]][] = [
-  ['AI & reasoning', ['Claude API', 'Claude Code', 'Codex', 'OpenAI', 'OpenRouter · DeepSeek', 'LangChain agents', 'Multi-agent systems', 'RAG', 'Claude Vision']],
+  ['AI & reasoning', ['Claude API', 'Claude Code', 'OpenAI', 'Codex', 'OpenRouter · DeepSeek', 'LangChain agents', 'Multi-agent systems', 'RAG', 'Claude Vision']],
   ['Automation & orchestration', ['n8n', 'Make', 'Webhooks', 'Scheduled jobs', 'Playwright', 'Web scraping', 'Netlify Functions']],
-  ['Meta & social', ['Meta Graph API', 'Meta Ads Manager', 'Instagram API', 'Instagram webhooks', 'Facebook webhooks', 'Comment-to-DM flows']],
-  ['Messaging channels', ['WhatsApp Business API', 'Evolution API', 'Telegram Bot API', 'Gmail API', 'EmailJS']],
-  ['Data & knowledge', ['Supabase', 'Postgres', 'pgvector', 'Pinecone', 'OpenAI Embeddings', 'Google Sheets', 'Google Drive', 'Google Calendar', 'Notion API & MCP']],
-  ['Growth, commerce & product', ['LinkedIn Sales Navigator', 'Instantly', 'AnyMailFinder', 'Paymob', 'Bosta API', 'Next.js', 'React', 'TypeScript', 'Python', 'Node.js', 'Remotion', 'FFmpeg']],
+  ['Meta & social', ['Meta Graph API', 'Meta Ads Manager', 'Comment-to-DM flows', 'Instagram API', 'Instagram webhooks', 'Facebook webhooks']],
+  ['Messaging channels', ['WhatsApp Business API', 'Telegram Bot API', 'Gmail API', 'Evolution API', 'EmailJS']],
+  ['Data & knowledge', ['Supabase', 'Pinecone', 'Google Sheets', 'Postgres', 'pgvector', 'OpenAI Embeddings', 'Google Drive', 'Google Calendar', 'Notion API & MCP']],
+  ['Growth, commerce & product', ['Next.js', 'Paymob', 'LinkedIn Sales Navigator', 'Instantly', 'AnyMailFinder', 'Bosta API', 'React', 'TypeScript', 'Python', 'Node.js', 'Remotion', 'FFmpeg']],
 ];
