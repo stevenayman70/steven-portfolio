@@ -4,17 +4,17 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply bg-mist text-ink antialiased; font-family: var(--font-poppins), sans-serif; }
-  ::selection { background: #b7ff5a; color: #101613; }
+  body { @apply bg-paper text-ink antialiased; font-family: var(--font-inter), sans-serif; }
+  ::selection { background: #FFB162; color: #1B2632; }
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: #101613; }
   ::-webkit-scrollbar-thumb { background: #536057; border-radius: 99px; }
-  :focus-visible { @apply outline-none ring-2 ring-lime ring-offset-2 ring-offset-ink; }
+  :focus-visible { @apply outline-none ring-2 ring-rust ring-offset-2 ring-offset-paper; }
 }
 
 @layer components {
-  .eyebrow { @apply font-mono text-xs font-bold uppercase tracking-[.22em] text-green; }
-  .section-title { @apply max-w-4xl text-4xl font-semibold leading-[1.04] tracking-[-.045em] text-ink sm:text-6xl; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[.16em] text-slate; }
+  .section-title { @apply max-w-4xl font-display text-4xl font-extrabold leading-[1.02] tracking-[-.045em] text-ink sm:text-6xl; }
   .badge { @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-mist px-2.5 py-1 text-[11px] font-bold; }
   .badge-ai, .badge-n8n, .badge-serenoil, .badge-web, .badge-youtube { @apply text-green; }
   .badge-done { @apply text-green; }
@@ -28,7 +28,7 @@
 .orb-one { width: 28rem; height: 28rem; background: radial-gradient(circle, #b7ff5a 0, transparent 70%); top: 7rem; right: -8rem; }
 .orb-two { width: 20rem; height: 20rem; background: radial-gradient(circle, #5ae0ff 0, transparent 70%); bottom: -8rem; left: 15%; }
 
-.scroll-progress { position: fixed; inset: 0 0 auto; z-index: 100; height: 3px; background: #b7ff5a; transform: scaleX(0); transform-origin: left; pointer-events: none; box-shadow: 0 0 18px rgba(183,255,90,.55); }
+.scroll-progress { position: fixed; inset: 0 0 auto; z-index: 100; height: 2px; background: #A35139; transform: scaleX(0); transform-origin: left; pointer-events: none; }
 .reveal-on-scroll { opacity: 0; transform: translateY(34px); transition: opacity .85s cubic-bezier(.2,.75,.25,1), transform .85s cubic-bezier(.2,.75,.25,1); }
 .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
 .signal-dot { animation: signalPulse 1.8s ease-in-out infinite; }
@@ -47,4 +47,4 @@
   .scroll-progress { display: none; }
 }
 
-.prose { --tw-prose-body:#626b65; --tw-prose-headings:#101613; --tw-prose-links:#347a53; --tw-prose-bold:#101613; --tw-prose-code:#347a53; --tw-prose-pre-bg:#101613; --tw-prose-pre-code:#f1f3ed; }
+.prose { --tw-prose-body:#2C3B4D; --tw-prose-headings:#1B2632; --tw-prose-links:#A35139; --tw-prose-bold:#1B2632; --tw-prose-code:#A35139; --tw-prose-pre-bg:#1B2632; --tw-prose-pre-code:#EEE9DF; }

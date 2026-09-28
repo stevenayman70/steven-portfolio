@@ -10,9 +10,10 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans:  ['var(--font-poppins)', 'sans-serif'],
-        body:  ['var(--font-poppins)', 'sans-serif'],
-        mono:  ['var(--font-space-mono)', 'monospace'],
+        display: ['var(--font-manrope)', 'sans-serif'],
+        sans:  ['var(--font-inter)', 'sans-serif'],
+        body:  ['var(--font-inter)', 'sans-serif'],
+        mono:  ['var(--font-jetbrains-mono)', 'monospace'],
       },
       colors: {
         // Core palette
@@ -21,9 +22,13 @@ const config: Config = {
         canvas: '#faf8f5',
         dark:   '#1a1a1a',
         muted:  '#6b7280',
-        ink: '#101613',
+        paper: '#EEE9DF',
+        ink: '#1B2632',
         mist: '#f1f3ed',
-        slate: '#626b65',
+        slate: '#2C3B4D',
+        rust: '#A35139',
+        amber: '#FFB162',
+        stone: '#C9C1B1',
         lime: '#b7ff5a',
         green: '#347a53',
 
