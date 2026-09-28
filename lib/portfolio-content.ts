@@ -58,7 +58,7 @@ export const contact = {
 export const aboutFacts: [string, string][] = [
   ['Based in', 'Hurghada, Egypt'],
   ['Focus', 'Agentic AI & workflow automation'],
-  ['Currently', 'Building Vida AI'],
+  ['Currently', 'CEO of Vida AI agency'],
 ];
 
 export const credentials: [string, string][] = [
