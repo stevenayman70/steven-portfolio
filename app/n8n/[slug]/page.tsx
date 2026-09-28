@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import PortfolioHeader from '@/components/PortfolioHeader';
+import WorkflowViewer from '@/components/WorkflowViewer';
 import { n8nWorkflows } from '@/lib/n8n-workflows';
 import { contact } from '@/lib/portfolio-content';
 
@@ -40,11 +41,8 @@ export default async function WorkflowPage(props: Props) {
       </div></section>
 
       <section className="px-4 sm:px-5" aria-label="Workflow canvas"><div className="mx-auto max-w-6xl">
-        <div className="overflow-hidden rounded-2xl border border-ink bg-[#1c1d22] shadow-[0_24px_60px_rgba(27,38,50,.18)]">
-          <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3"><div className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#ff6d5a]" /><i className="h-2.5 w-2.5 rounded-full bg-amber" /><i className="h-2.5 w-2.5 rounded-full bg-[#22c55e]" /><span className="ml-3 font-mono text-[11px] text-white/60">n8n · {wf.title}</span></div><a href={wf.image} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center rounded-full border border-white/20 px-3 text-xs font-bold text-white/80 hover:border-amber hover:text-amber">Open full size ↗</a></div>
-          <div className="max-h-[75vh] overflow-auto"><img src={wf.image} alt={`n8n canvas of the ${wf.title} workflow`} className="block h-auto w-full" style={{ minWidth: Math.min(1800, Math.max(720, wf.nodes * 22)) }} /></div>
-        </div>
-        <p className="mt-3 text-xs text-slate">Rendered from the workflow’s real nodes and connections. Solid lines are the data flow; dashed purple lines connect the AI agent to its model, memory and tools.</p>
+        <WorkflowViewer src={wf.image} alt={`n8n canvas of the ${wf.title} workflow`} title={wf.title} />
+        <p className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate"><span>Rendered from the workflow’s real nodes and connections. Solid lines are the data flow; dashed purple lines connect the AI agent to its model, memory and tools.</span><a href={wf.image} target="_blank" rel="noreferrer" className="font-bold text-rust hover:underline">Open image in a new tab ↗</a></p>
       </div></section>
 
       <section className="px-4 py-16 sm:px-5 sm:py-20"><div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[.8fr_1.2fr]">

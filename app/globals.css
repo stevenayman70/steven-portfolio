@@ -48,3 +48,14 @@
 }
 
 .prose { --tw-prose-body:#2C3B4D; --tw-prose-headings:#1B2632; --tw-prose-links:#A35139; --tw-prose-bold:#1B2632; --tw-prose-code:#A35139; --tw-prose-pre-bg:#1B2632; --tw-prose-pre-code:#EEE9DF; }
+
+/* Compact cards: image + headline, the rest reveals on hover (always open on touch screens). */
+.reveal-card { position: relative; }
+@media (hover: hover) {
+  section:has(.reveal-card:hover), section:has(.reveal-card:focus-within) { position: relative; z-index: 35; }
+  article:has(> .reveal-card:hover), article:has(> .reveal-card:focus-within) { position: relative; z-index: 30; }
+  .reveal-card:hover, .reveal-card:focus-within { z-index: 30; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .reveal-panel { position: absolute; left: -1px; right: -1px; top: calc(100% - 1px); opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+  .reveal-card:hover .reveal-panel, .reveal-card:focus-within .reveal-panel { opacity: 1; transform: none; pointer-events: auto; }
+}
+@media (hover: none) { .reveal-panel { border: 0 !important; box-shadow: none !important; background: transparent !important; } }
