@@ -1,7 +1,6 @@
 export type WorkCategory = 'Build & enablement' | 'Ops & fulfilment' | 'Customer-facing agents' | 'Insight & analysis' | 'Growth & marketing';
 export interface PortfolioCard { title: string; sector: string; metric: string; metricLabel: string; categories: WorkCategory[]; href: string; image: string; imageAlt: string; inside?: string[]; projectCount?: number; }
 export interface CaseStudy { name: string; title: string; body: string; metrics: { value: string; label: string }[]; components?: string[]; image: string; imageAlt: string; }
-export interface AutomationCard { title: string; trigger: string; metric: string; tools: string[]; slug?: string; image?: string | null; placeholder?: boolean; }
 
 export const caseStudies: CaseStudy[] = [
   { name: 'Vida AI', title: 'Our own front desk, run by AI.', body: 'Business owners reach us on WhatsApp, Instagram, Messenger and the website, often outside working hours. Every one of them should be able to get answers and book a free audit at once, with no double-booked calls.', metrics: [{ value: '< 1 min', label: 'First response time (est.)' }, { value: '3 hrs', label: 'Booking admin saved per week (est.)' }], image: '/media/vida-ai-agent/home-desktop.webp', imageAlt: 'getvidaai.com home page' },
@@ -9,11 +8,6 @@ export const caseStudies: CaseStudy[] = [
   { name: 'Dream Tours', title: 'A travel desk that books itself.', body: 'A founder starting a Red Sea travel company on his own had no time to answer every question or keep track of every booking, and hotel prices changed daily.', metrics: [{ value: '60%', label: 'Quote-preparation time reduced (est.)' }, { value: '30%', label: 'After-hours enquiries captured (est.)' }], components: ['Hotel price automation', 'AI booking agent'], image: '/media/travel-agency-website/home-desktop.webp', imageAlt: 'Tour operator home page with the quote request form' },
 ];
 
-export const automationFallback: AutomationCard[] = [
-  { title: 'Order-to-courier handoff', trigger: 'Paid order → shipping', metric: '12 manual steps removed', tools: ['n8n', 'WhatsApp', 'Google Sheets'], placeholder: true },
-  { title: 'AI lead qualification', trigger: 'New enquiry → booked call', metric: '< 1 min first response', tools: ['n8n', 'Gemini', 'WhatsApp'], placeholder: true },
-  { title: 'Content operations pipeline', trigger: 'Idea → published assets', metric: 'One connected workflow', tools: ['n8n', 'Gemini', 'Google Drive'], placeholder: true },
-];
 
 export const selectedWork: PortfolioCard[] = [
   { title:'Vida AI', sector:'AI automation agency · Egypt', metric:'< 1 min', metricLabel:'First response time (est.)', categories:['Build & enablement','Customer-facing agents','Ops & fulfilment'], href:'#case-studies', image:'/media/vida-ai-agent/home-desktop.webp', imageAlt:'getvidaai.com home page' },
