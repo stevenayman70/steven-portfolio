@@ -14,7 +14,7 @@ export default function AboutSection() {
           <p className="leading-7">I&apos;m Steven Ayman Tawfik, an AI automation engineer and the founder of <strong className="text-ink">Steven Tawfik</strong>, <strong className="text-ink">Vida AI</strong> and <strong className="text-ink">Serenoil</strong>. I transform repetitive, disconnected processes into systems that understand context, make decisions and act.</p>
           <p className="leading-7">My work spans agentic workflows, internal tools, customer operations and AI-enabled web products — with observability and human approval built in.</p>
         </div>
-        <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-stone bg-stone sm:grid-cols-3">{[...aboutFacts, ...credentials].map(([label, value]) => <div key={label} className="bg-paper p-4"><dt className="eyebrow">{label}</dt><dd className="mt-1.5 text-sm font-bold text-ink">{value}</dd></div>)}</dl>
+        <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-stone bg-stone sm:grid-cols-3">{[...aboutFacts, ...credentials].map(([label, value]) => <div key={label} className="bg-paper p-4 last:odd:col-span-full"><dt className="eyebrow">{label}</dt><dd className="mt-1.5 text-sm font-bold text-ink">{value}</dd></div>)}</dl>
       </div>
     </div></section>
 

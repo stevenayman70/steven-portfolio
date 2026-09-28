@@ -62,7 +62,8 @@ export const aboutFacts: [string, string][] = [
 ];
 
 export const credentials: [string, string][] = [
-  ['Education', 'E-JUST · Innovative Design School'],
+  ['Education', 'E-JUST · Faculty of Engineering'],
+  ['Master’s degree', 'In progress · Graduating 2027'],
   ['Performance', 'A+ · CGPA 3.83 / 4.00'],
   ['Languages', 'Arabic · English'],
 ];
