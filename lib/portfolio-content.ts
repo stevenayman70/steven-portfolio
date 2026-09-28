@@ -47,3 +47,38 @@ export const foundersLab = [
   'Meta ad campaigns for Serenoil',
   'AI-generated video, including a channel producing music with AI vocals',
 ];
+
+export const contact = {
+  email: 'stevenayman1111@gmail.com',
+  phone: '+20 120 071 7135',
+  phoneHref: 'tel:+201200717135',
+  whatsapp: 'https://wa.me/201200717135',
+};
+
+export const aboutFacts: [string, string][] = [
+  ['Based in', 'Hurghada, Egypt'],
+  ['Focus', 'Agentic AI & workflow automation'],
+  ['Currently', 'Building Vida AI'],
+];
+
+export const credentials: [string, string][] = [
+  ['Education', 'E-JUST · Innovative Design School'],
+  ['Performance', 'A+ · CGPA 3.83 / 4.00'],
+  ['Languages', 'Arabic · English'],
+];
+
+export const roles = [
+  { period: 'Aug 2026 — Present', title: 'Founder & AI Automation Specialist', company: 'Vida AI', meta: 'Self-employed · Hurghada, Egypt · Remote', copy: 'Building intelligent automation products and AI systems that turn complex, repetitive work into dependable workflows.', current: true },
+  { period: 'Jun 2026 — Present', title: 'AI Marketing Intern', company: 'FlyRank AI', meta: 'Internship · Cairo, Egypt · Remote', copy: 'Working at the intersection of artificial intelligence and marketing, building practical experience with AI-powered growth systems.', current: true },
+  { period: 'Oct 2025 — Present', title: 'AI Systems Engineer', company: 'Serenoil', meta: 'Freelance · Cairo, Egypt · Hybrid', copy: 'Designing and maintaining the AI systems that support Serenoil’s customer operations, commerce workflows and internal processes.', current: true },
+  { period: '2025 — Present', title: 'Founder', company: 'Serenoil', meta: 'Egyptian organic skincare brand', copy: 'Founded a premium Egyptian brand specializing in cold-pressed jojoba oil, and designed its identity, product experience and complete commerce website.', current: true },
+  { period: '2025 — Aug 2026', title: 'Automation Developer', company: 'Serenoil', meta: 'AI commerce operations', copy: 'Built a complete AI automation stack from scratch, reducing manual operations and allowing routine business tasks to run autonomously.', current: false },
+  { period: '2020 — Present', title: 'AI & Technology Content Creator', company: 'Steven Tawfik · YouTube', meta: 'Independent creator', copy: 'Create technical videos and tutorials about AI tools, Claude AI, Claude Code and practical technology workflows.', current: true },
+];
+
+export const toolkit: [string, string][] = [
+  ['Reasoning layer', 'OpenAI · Claude · RAG · Agentic systems'],
+  ['Automation layer', 'n8n · Make · Webhooks · Telegram API'],
+  ['Product layer', 'Python · TypeScript · Next.js · React'],
+  ['Data layer', 'Supabase · Postgres · REST APIs · Notion'],
+];

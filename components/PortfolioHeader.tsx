@@ -8,7 +8,7 @@ export default function PortfolioHeader() {
     <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3" aria-label="Main navigation">
       <a href="#hero" className="flex min-h-11 items-center font-display text-lg font-extrabold tracking-tight sm:text-xl">Steven <span className="ml-1 text-rust">Tawfik</span></a>
       <div className="flex items-center gap-2 sm:gap-5">
-        {[['Cases','#case-studies'],['n8n','#n8n-automation'],['Work','#selected-work'],['Pages','#pages']].map(([label,href]) => <a key={href} href={href} className="hidden min-h-11 items-center text-sm font-bold hover:text-rust md:inline-flex">{label}</a>)}
+        {[['About','#about'],['Cases','#case-studies'],['n8n','#n8n-automation'],['Work','#selected-work'],['Pages','#pages']].map(([label,href]) => <a key={href} href={href} className="hidden min-h-11 items-center text-sm font-bold hover:text-rust md:inline-flex">{label}</a>)}
         <a href="#contact" className="inline-flex min-h-11 items-center rounded-full bg-rust px-4 text-sm font-bold text-paper transition-transform hover:-translate-y-0.5">Book a call</a>
       </div>
     </nav>

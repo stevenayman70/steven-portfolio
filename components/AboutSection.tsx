@@ -1,0 +1,37 @@
+import { aboutFacts, credentials, roles, toolkit } from '@/lib/portfolio-content';
+
+export default function AboutSection() {
+  return <>
+    <section id="about" className="scroll-mt-20 border-t border-stone px-4 py-16 sm:px-5 sm:py-24"><div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+      <div className="relative mx-auto w-full max-w-sm lg:sticky lg:top-24">
+        <div className="overflow-hidden rounded-2xl border border-stone bg-stone/30 shadow-[0_24px_60px_rgba(27,38,50,.14)]"><img src="/me.jpeg" alt="Steven Ayman Tawfik" className="aspect-[4/5] w-full object-cover object-[center_24%]" /></div>
+        <div className="absolute -bottom-5 left-5 right-5 rounded-xl bg-ink p-4 text-paper shadow-xl"><p className="eyebrow text-amber">AI Automation Engineer</p><p className="mt-1.5 font-display text-lg font-bold">Steven Ayman Tawfik</p></div>
+      </div>
+      <div className="pt-6 lg:pt-0">
+        <p className="eyebrow text-rust">About me</p>
+        <h2 className="section-title mt-3">I design the invisible layer that makes a business feel <span className="text-rust">effortless.</span></h2>
+        <div className="mt-8 grid gap-6 border-t border-stone pt-7 text-slate md:grid-cols-2">
+          <p className="leading-7">I&apos;m Steven Ayman Tawfik, an AI automation engineer and the founder of <strong className="text-ink">Steven Tawfik</strong>, <strong className="text-ink">Vida AI</strong> and <strong className="text-ink">Serenoil</strong>. I transform repetitive, disconnected processes into systems that understand context, make decisions and act.</p>
+          <p className="leading-7">My work spans agentic workflows, internal tools, customer operations and AI-enabled web products — with observability and human approval built in.</p>
+        </div>
+        <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-stone bg-stone sm:grid-cols-3">{[...aboutFacts, ...credentials].map(([label, value]) => <div key={label} className="bg-paper p-4"><dt className="eyebrow">{label}</dt><dd className="mt-1.5 text-sm font-bold text-ink">{value}</dd></div>)}</dl>
+      </div>
+    </div></section>
+
+    <section id="experience" className="scroll-mt-20 bg-ink px-4 py-16 text-paper sm:px-5 sm:py-24"><div className="mx-auto max-w-6xl">
+      <p className="eyebrow text-amber">Career timeline</p>
+      <h2 className="section-title mt-3 text-paper">Building AI systems across products, brands and content.</h2>
+      <ol className="mt-10 grid gap-4 lg:grid-cols-2">{roles.map((role, i) => <li key={`${role.title}-${role.company}`} className={`rounded-2xl border p-6 transition hover:-translate-y-1 ${i === 0 ? 'border-amber bg-amber text-ink lg:col-span-2' : 'border-paper/15 bg-paper/[.04] hover:border-amber/50'}`}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1"><span className={`h-2 w-2 rounded-full ${role.current ? (i === 0 ? 'bg-ink' : 'bg-amber') : 'bg-paper/25'}`} /><span className={`font-mono text-[11px] uppercase tracking-[.14em] ${i === 0 ? 'text-ink/60' : 'text-paper/50'}`}>{role.period}</span><span className={`font-mono text-[11px] uppercase tracking-[.14em] ${i === 0 ? 'text-rust' : 'text-amber'}`}>· {role.company}</span></div>
+        <h3 className="mt-4 font-display text-2xl font-bold">{role.title}</h3>
+        <p className={`mt-1 text-xs ${i === 0 ? 'text-ink/60' : 'text-paper/45'}`}>{role.meta}</p>
+        <p className={`mt-4 text-sm leading-7 ${i === 0 ? 'text-ink/75' : 'text-paper/65'}`}>{role.copy}</p>
+      </li>)}</ol>
+    </div></section>
+
+    <section id="toolkit" className="scroll-mt-20 px-4 py-16 sm:px-5 sm:py-24"><div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[.75fr_1.25fr]">
+      <div><p className="eyebrow text-rust">The system stack</p><h2 className="section-title mt-3">Different tools. <span className="text-rust">One outcome.</span></h2><p className="mt-5 max-w-md text-slate">Technology is selected around the workflow, not the other way around. Each layer has one job and a clear interface.</p></div>
+      <div className="grid gap-4 sm:grid-cols-2">{toolkit.map(([title, items], i) => <article key={title} className={`rounded-xl border p-6 ${i === 0 ? 'border-ink bg-ink text-paper' : 'border-stone bg-paper'}`}><span className={`font-mono text-[11px] ${i === 0 ? 'text-amber' : 'text-rust'}`}>LAYER / 0{i + 1}</span><h3 className="mt-8 font-display text-xl font-bold">{title}</h3><p className={`mt-2 text-sm leading-6 ${i === 0 ? 'text-paper/60' : 'text-slate'}`}>{items}</p></article>)}</div>
+    </div></section>
+  </>;
+}
