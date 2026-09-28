@@ -5,6 +5,7 @@ export interface N8nWorkflow {
   title: string;
   client: string;
   channels: string[];
+  tagline: string;
   summary: string;
   problem: string;
   steps: { title: string; body: string }[];
@@ -21,6 +22,7 @@ export const n8nWorkflows: N8nWorkflow[] = [
     title: 'Vida AI — omnichannel AI front desk',
     client: 'Vida AI',
     channels: ['WhatsApp', 'Messenger', 'Instagram', 'Telegram', 'Website'],
+    tagline: 'One AI agent that answers clients on every channel and books their calls.',
     summary: 'One AI agent answers every prospect on WhatsApp, Messenger, Instagram and Telegram, knows Vida AI’s services from a Pinecone knowledge base, and books audit calls straight into Google Calendar with a Meet link — without ever double-booking.',
     problem: 'Business owners reach out on four different apps, often after hours. Every one of them needs a fast, accurate answer and a way to book a free audit on the spot.',
     steps: [
@@ -42,6 +44,7 @@ export const n8nWorkflows: N8nWorkflow[] = [
     title: 'Website audit booking API',
     client: 'Vida AI',
     channels: ['Website'],
+    tagline: 'Lets website visitors book a free audit call with a Google Meet link.',
     summary: 'Two secure webhooks power the booking widget on getvidaai.com: one returns the free call slots for the next two weeks, the other validates a booking, re-checks the slot, creates the Google Meet call and confirms it by email and WhatsApp.',
     problem: 'Visitors should book a free audit directly on the website, in Cairo time, without double bookings or manual follow-up.',
     steps: [
@@ -63,6 +66,7 @@ export const n8nWorkflows: N8nWorkflow[] = [
     title: 'Instagram comment-to-DM responder',
     client: 'Steven Tawfik',
     channels: ['Instagram'],
+    tagline: 'Replies to Instagram comments and DMs the resource people ask for.',
     summary: 'Every comment on @steventawfik is read in real time. If it contains a keyword like “course”, “gpt”, “skill” or “agent” — in English or Arabic — the account replies publicly and sends a private DM with the exact resource.',
     problem: 'Content posts invite followers to “comment a word to get the resource”. Answering hundreds of comments by hand is slow and misses people.',
     steps: [
@@ -84,6 +88,7 @@ export const n8nWorkflows: N8nWorkflow[] = [
     title: 'Facebook comment-to-DM responder',
     client: 'Steven Tawfik',
     channels: ['Facebook'],
+    tagline: 'Replies to Facebook comments and sends the resource by Messenger.',
     summary: 'The Facebook Page twin of the Instagram bot: keyword comments get a public thank-you and a private Messenger reply with the resource they asked for.',
     problem: 'The same content runs on the Facebook Page, where comment-to-DM funnels need Page-specific Graph API calls.',
     steps: [
@@ -104,6 +109,7 @@ export const n8nWorkflows: N8nWorkflow[] = [
     title: 'LinkedIn idea & post generator',
     client: 'Steven Tawfik',
     channels: ['Telegram', 'LinkedIn'],
+    tagline: 'Turns one Telegram message into a researched LinkedIn post with an image.',
     summary: 'Send a message on Telegram and an AI agent invents a fresh, non-repeating post idea about AI automation, researches it on the web, writes a LinkedIn post from three real articles, generates a matching image and publishes it — with every idea logged in Google Sheets.',
     problem: 'Posting consistently on LinkedIn takes hours of research, writing and design every week.',
     steps: [
@@ -125,6 +131,7 @@ export const n8nWorkflows: N8nWorkflow[] = [
     title: 'Serenoil WhatsApp AI sales & order agent',
     client: 'Serenoil',
     channels: ['WhatsApp', 'Website'],
+    tagline: 'A WhatsApp assistant that answers customers and takes paid orders.',
     summary: 'A WhatsApp assistant that answers product questions from Serenoil’s knowledge base, quotes live prices, creates a Paymob payment link, looks up existing orders and logs every order — while website orders flow into the same sheet automatically.',
     problem: 'One founder with a full-time job needed every question, order and status check handled without touching WhatsApp.',
     steps: [
@@ -146,6 +153,7 @@ export const n8nWorkflows: N8nWorkflow[] = [
     title: 'Civara order bot — Messenger & Instagram',
     client: 'Civara',
     channels: ['Messenger', 'Instagram', 'WhatsApp'],
+    tagline: 'Takes clothing orders from Instagram and Messenger DMs.',
     summary: 'The proven Serenoil order engine behind Civara’s inboxes: DMs from Messenger and Instagram are normalized, answered by an AI order agent with product, checkout and order-lookup tools, then routed back to the channel they came from.',
     problem: 'A new clothing brand needed to take orders from social DMs from day one, without a support team.',
     steps: [
@@ -166,6 +174,7 @@ export const n8nWorkflows: N8nWorkflow[] = [
     title: 'Financial RAG agent with Pinecone',
     client: 'RAG prototype',
     channels: ['Telegram'],
+    tagline: 'Answers finance questions on Telegram from uploaded reports.',
     summary: 'Drop a quarterly report into Google Drive and it is embedded into Pinecone automatically; ask the Telegram bot a question and a finance agent answers strictly from the retrieved report chunks.',
     problem: 'Analysts need precise answers from long earnings reports — without the model inventing numbers.',
     steps: [
@@ -186,6 +195,7 @@ export const n8nWorkflows: N8nWorkflow[] = [
     title: 'DAXUEN customer service AI agents',
     client: 'Daxuen Ltd',
     channels: ['Gmail', 'Telegram', 'Slack'],
+    tagline: 'AI agents that answer customer support emails, with a human for refunds.',
     summary: 'A full customer-care system for a fashion e-commerce brand: two AI agents read support emails, look up Shopify orders, follow the official playbook and past cases, then reply — or hold the draft for a human when a refund or cancellation is involved.',
     problem: 'Hundreds of order-issue emails (out of stock, colour variation, similar style, returns) needed fast, on-brand replies with a clear audit trail and human control.',
     steps: [
@@ -207,6 +217,7 @@ export const n8nWorkflows: N8nWorkflow[] = [
     title: 'Real estate AI lead qualifier',
     client: 'Real estate',
     channels: ['Website chat', 'Google Calendar'],
+    tagline: 'Chats with property leads, scores them and books the hot ones.',
     summary: 'A Claude-powered chat agent qualifies property leads with six questions, scores them out of 100, saves every lead to Google Sheets and books a viewing automatically when the score is 80 or higher.',
     problem: 'Agents waste hours on unqualified enquiries while hot buyers wait for a call back.',
     steps: [
@@ -227,6 +238,7 @@ export const n8nWorkflows: N8nWorkflow[] = [
     title: 'Restaurant order & stock manager',
     client: 'Restaurant',
     channels: ['Web form', 'Telegram'],
+    tagline: 'Tracks restaurant orders and stock, with Telegram alerts.',
     summary: 'Waiters submit orders through a form; the workflow deducts burgers, buns and cheese from a live Google Sheets inventory, alerts the kitchen on Telegram and warns when an item runs out. Restocking is one Telegram message like “burger:10 bun:30”.',
     problem: 'A small burger restaurant kept running out of ingredients mid-service because stock lived on paper.',
     steps: [
