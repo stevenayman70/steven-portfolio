@@ -63,13 +63,14 @@ export const aboutFacts: [string, string][] = [
 
 export const credentials: [string, string][] = [
   ['Education', 'E-JUST · Faculty of Engineering'],
-  ['Master’s degree', 'In progress · Graduating 2027'],
+  ['Master’s degree', 'Master of Engineering · Graduating 2027'],
   ['Performance', 'A+ · CGPA 3.83 / 4.00'],
   ['Languages', 'Arabic · English'],
 ];
 
 export const roles = [
   { period: 'Aug 2026 — Present', title: 'Founder & AI Automation Specialist', company: 'Vida AI', meta: 'Self-employed · Hurghada, Egypt · Remote', copy: 'Building intelligent automation products and AI systems that turn complex, repetitive work into dependable workflows.', current: true },
+  { period: 'Sep 2026 — Present', title: 'Automation Specialist', company: 'Daxuen Ltd', meta: 'Automation', copy: 'Designing, building and maintaining the automation workflows and AI systems that run Daxuen’s day-to-day operations.', current: true },
   { period: 'Jun 2026 — Present', title: 'AI Marketing Intern', company: 'FlyRank AI', meta: 'Internship · Cairo, Egypt · Remote', copy: 'Working at the intersection of artificial intelligence and marketing, building practical experience with AI-powered growth systems.', current: true },
   { period: 'Oct 2025 — Present', title: 'AI Systems Engineer', company: 'Serenoil', meta: 'Freelance · Cairo, Egypt · Hybrid', copy: 'Designing and maintaining the AI systems that support Serenoil’s customer operations, commerce workflows and internal processes.', current: true },
   { period: '2025 — Present', title: 'Founder', company: 'Serenoil', meta: 'Egyptian organic skincare brand', copy: 'Founded a premium Egyptian brand specializing in cold-pressed jojoba oil, and designed its identity, product experience and complete commerce website.', current: true },
