@@ -29,7 +29,6 @@ export const selectedWork: PortfolioCard[] = [
 export const socialPages = [
   { name:'Serenoil', description:'Natural oils brand, Egypt', status:'Managing now', links:[['Instagram','https://www.instagram.com/serenoil/']] },
   { name:'Steven Tawfik', description:'Founder brand: content, ads and AI video', status:'Managing now', links:[['Instagram','https://www.instagram.com/steventawfik/'],['Facebook','https://www.facebook.com/steven.tawfik']] },
-  { name:'Fitness coach, Saudi Arabia', description:'Personal brand for people aged 30 to 50', status:'Managing now', links:[] },
   { name:'Dream Tours', description:'Red Sea travel company', status:'Starting November 2026', links:[['Instagram','https://www.instagram.com/dream_toursholiday'],['Facebook','https://www.facebook.com/profile.php?id=61594069437259']] },
   { name:'Civara', description:'Clothing brand, Egypt', status:'Starting December 2026', links:[['Instagram','https://www.instagram.com/civara.eg/']] },
 ] as const;
