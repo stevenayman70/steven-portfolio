@@ -14,7 +14,7 @@
 
 @layer components {
   .eyebrow { @apply font-mono text-[11px] uppercase tracking-[.16em] text-slate; }
-  .section-title { @apply max-w-4xl font-display text-4xl font-extrabold leading-[1.02] tracking-[-.045em] text-ink sm:text-6xl; }
+  .section-title { @apply max-w-4xl font-display text-4xl font-semibold leading-[1.02] tracking-[-.045em] text-ink sm:text-6xl; }
   .badge { @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-mist px-2.5 py-1 text-[11px] font-bold; }
   .badge-ai, .badge-n8n, .badge-serenoil, .badge-web, .badge-youtube { @apply text-ink; }
   .badge-done { @apply text-ink; }

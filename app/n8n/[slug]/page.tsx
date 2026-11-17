@@ -32,10 +32,10 @@ export default async function WorkflowPage(props: Props) {
       <section className="px-4 pb-10 pt-10 sm:px-5 sm:pt-14"><div className="mx-auto max-w-6xl">
         <Link href="/#n8n-automation" className="inline-flex min-h-11 items-center text-sm font-bold text-slate hover:text-signal">← All n8n workflows</Link>
         <p className="eyebrow mt-6 text-signal">n8n workflow · {wf.client}</p>
-        <h1 className="mt-3 max-w-4xl font-display text-4xl font-extrabold leading-[1.02] tracking-[-.045em] sm:text-6xl">{wf.title}</h1>
+        <h1 className="mt-3 max-w-4xl font-display text-4xl font-semibold leading-[1.02] tracking-[-.045em] sm:text-6xl">{wf.title}</h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-slate">{wf.summary}</p>
         <dl className="mt-8 grid max-w-3xl grid-cols-3 gap-px overflow-hidden rounded-xl border border-stone bg-stone">
-          {[['Nodes', String(wf.nodes)], ['Triggers', String(wf.triggers)], ['Channels', String(wf.channels.length)]].map(([k, v]) => <div key={k} className="bg-paper p-4"><dt className="eyebrow">{k}</dt><dd className="mt-1 font-display text-2xl font-extrabold">{v}</dd></div>)}
+          {[['Nodes', String(wf.nodes)], ['Triggers', String(wf.triggers)], ['Channels', String(wf.channels.length)]].map(([k, v]) => <div key={k} className="bg-paper p-4"><dt className="eyebrow">{k}</dt><dd className="mt-1 font-display text-2xl font-semibold">{v}</dd></div>)}
         </dl>
         <div className="mt-5 flex flex-wrap gap-2">{wf.channels.map(c => <span key={c} className="rounded-full bg-ink px-3 py-1.5 text-xs font-bold text-paper">{c}</span>)}</div>
       </div></section>
@@ -64,7 +64,7 @@ export default async function WorkflowPage(props: Props) {
       </div></section>
 
       <section className="bg-ink px-4 py-14 text-paper sm:px-5"><div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 sm:flex-row sm:items-end">
-        <div><p className="eyebrow text-signal-light">Next workflow</p><Link href={`/n8n/${next.slug}`} className="mt-3 block font-display text-3xl font-extrabold tracking-tight hover:text-signal-light">{next.title} →</Link></div>
+        <div><p className="eyebrow text-signal-light">Next workflow</p><Link href={`/n8n/${next.slug}`} className="mt-3 block font-display text-3xl font-semibold tracking-tight hover:text-signal-light">{next.title} →</Link></div>
         <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-11 w-fit items-center rounded-full bg-signal-light px-6 py-3 font-bold text-ink transition-transform hover:-translate-y-0.5">Build one for my business</a>
       </div></section>
     </main>

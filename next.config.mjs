@@ -7,6 +7,13 @@ const nextConfig = {
       { protocol: 'https', hostname: 'img.youtube.com' },
     ],
   },
+  // Old Supabase project pages are retired; send visitors to the current work section.
+  async redirects() {
+    return [
+      { source: '/projects', destination: '/#selected-work', permanent: false },
+      { source: '/project/:slug', destination: '/#selected-work', permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

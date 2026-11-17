@@ -284,7 +284,7 @@ function ProjectTable({ projects, onEdit, onDelete, onAdd }: TableProps) {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <div><h1 className="font-black text-2xl text-ink">Projects</h1><p className="text-sm text-slate mt-0.5">Manage your portfolio content</p></div>
+        <div><h1 className="font-semibold text-2xl text-ink">Projects</h1><p className="text-sm text-slate mt-0.5">Manage your portfolio content</p></div>
         <button onClick={onAdd} className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-signal hover:bg-signal-hover text-white text-sm font-bold rounded-full transition-colors">+ Add Project</button>
       </div>
 
@@ -297,7 +297,7 @@ function ProjectTable({ projects, onEdit, onDelete, onAdd }: TableProps) {
         ].map(s => (
           <div key={s.label} className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
             <div className="text-xs text-slate uppercase tracking-wide font-semibold mb-1.5">{s.label}</div>
-            <div className={`text-3xl font-black ${s.cls}`}>{s.value}</div>
+            <div className={`text-3xl font-semibold ${s.cls}`}>{s.value}</div>
           </div>
         ))}
       </div>
@@ -493,7 +493,7 @@ export default function AdminPage() {
       {pending && (
         <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
           <div className="bg-white border border-black/5 rounded-2xl p-8 max-w-sm w-full text-center shadow-xl">
-            <h3 className="font-black text-lg text-ink mb-3">Delete Project</h3>
+            <h3 className="font-semibold text-lg text-ink mb-3">Delete Project</h3>
             <p className="text-sm text-slate mb-6">Delete &ldquo;{pending.title}&rdquo;? This cannot be undone.</p>
             <div className="flex gap-3 justify-center">
               <button onClick={() => setPending(null)} className="px-5 py-2 text-sm border border-black/10 rounded-full text-slate hover:bg-mist transition-colors font-medium">Cancel</button>

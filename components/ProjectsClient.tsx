@@ -46,7 +46,7 @@ export default function ProjectsClient({ initialProjects }: Props) {
         {/* Section heading */}
         <div className="mb-10">
           <p className="text-signal font-bold text-sm uppercase tracking-widest mb-2">Selected</p>
-          <h2 className="text-5xl md:text-6xl font-black text-ink">Projects</h2>
+          <h2 className="text-5xl md:text-6xl font-semibold text-ink">Projects</h2>
         </div>
 
         {/* Filter pills */}

@@ -76,7 +76,7 @@ export default async function ProjectPage(props: Props) {
             <span className={`badge badge-${statusBadge}`}>{project.status}</span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-black text-ink mb-5 leading-tight">{project.title}</h1>
+          <h1 className="text-4xl md:text-5xl font-semibold text-ink mb-5 leading-tight">{project.title}</h1>
 
           {/* Tags */}
           {(project.tech_stack?.length ?? 0) > 0 && (
