@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import BrandLogo from './BrandLogo';
 
 const sections = [
   ['About', 'about'],
@@ -30,16 +31,16 @@ export default function PortfolioHeader() {
 
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [open]);
 
-  const linkClass = (id: string) => `inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold transition-colors ${active === id ? 'bg-ink text-paper' : 'hover:text-rust'}`;
+  const linkClass = (id: string) => `inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold transition-colors ${active === id ? 'bg-ink text-paper' : 'hover:text-signal'}`;
 
-  return <header data-scrolled={scrolled || open} className="sticky top-0 z-40 border-b border-transparent bg-paper/90 px-4 py-3 backdrop-blur-md transition-shadow data-[scrolled=true]:border-stone/60 data-[scrolled=true]:shadow-[0_8px_30px_rgba(27,38,50,.06)] sm:px-5">
+  return <header data-scrolled={scrolled || open} className="sticky top-0 z-40 border-b border-transparent bg-paper/90 px-4 py-3 backdrop-blur-md transition-shadow data-[scrolled=true]:border-stone/60 data-[scrolled=true]:shadow-[0_8px_30px_rgba(14,15,26,.06)] sm:px-5">
     <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3" aria-label="Main navigation">
-      <a href="/#hero" onClick={() => setOpen(false)} className="flex min-h-11 shrink-0 items-center font-display text-lg font-extrabold tracking-tight sm:text-xl">Steven <span className="ml-1 text-rust">Tawfik</span></a>
+      <a href="/#hero" onClick={() => setOpen(false)} aria-label="Steven Tawfik, home" className="flex min-h-11 shrink-0 items-center text-lg sm:text-xl"><BrandLogo /></a>
       <div className="hidden items-center gap-0.5 xl:flex">
         {sections.map(([label, id]) => <a key={id} href={`/#${id}`} aria-current={active === id ? 'true' : undefined} className={linkClass(id)}>{label}</a>)}
       </div>
       <div className="flex items-center gap-2">
-        <a href="/#contact" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center rounded-full bg-rust px-4 text-sm font-bold text-paper transition-transform hover:-translate-y-0.5">Book a call</a>
+        <a href="/#contact" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center rounded-full bg-signal px-4 text-sm font-bold text-paper transition-transform hover:-translate-y-0.5">Book a call</a>
         <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} className="grid h-11 w-11 place-items-center rounded-full border border-stone xl:hidden">
           <span className="relative block h-3.5 w-5"><i className={`absolute left-0 h-0.5 w-5 bg-ink transition-transform ${open ? 'top-1.5 rotate-45' : 'top-0'}`} /><i className={`absolute left-0 top-1.5 h-0.5 w-5 bg-ink transition-opacity ${open ? 'opacity-0' : ''}`} /><i className={`absolute left-0 h-0.5 w-5 bg-ink transition-transform ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} /></span>
         </button>

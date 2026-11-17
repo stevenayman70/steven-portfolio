@@ -20,35 +20,35 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-14 border-b border-white/10 pb-20 lg:grid-cols-[1.25fr_.75fr]">
           <div>
-            <p className="eyebrow text-lime">New project signal</p>
+            <p className="eyebrow text-signal-light">New project signal</p>
             <h2 className="mt-5 max-w-3xl text-5xl font-semibold leading-[.98] tracking-[-.06em] sm:text-7xl">Have a workflow that should run itself?</h2>
-            <a href="mailto:stevenayman1111@gmail.com" className="mt-10 inline-flex rounded-full bg-lime px-6 py-3 font-mono text-xs font-bold text-ink transition hover:-translate-y-1">Send the brief ↗</a>
+            <a href="mailto:stevenayman1111@gmail.com" className="mt-10 inline-flex rounded-full bg-signal-light px-6 py-3 font-mono text-xs font-bold text-ink transition hover:-translate-y-1">Send the brief ↗</a>
           </div>
           <div className="flex flex-col justify-end">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-white/30">Direct line</p>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">Direct line</p>
 
             <div className="mt-3 flex items-center gap-2.5">
-              <a href="mailto:stevenayman1111@gmail.com" className="break-all text-sm hover:text-lime">stevenayman1111@gmail.com</a>
-              <a href="mailto:stevenayman1111@gmail.com" aria-label="Email me" title="Email me" className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border border-white/10 text-white/50 transition hover:border-lime hover:bg-white/5 hover:text-lime">
+              <a href="mailto:stevenayman1111@gmail.com" className="break-all text-sm hover:text-signal-light">stevenayman1111@gmail.com</a>
+              <a href="mailto:stevenayman1111@gmail.com" aria-label="Email me" title="Email me" className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border border-white/10 text-white/50 transition hover:border-signal-light hover:bg-white/5 hover:text-signal-light">
                 <MailIcon />
               </a>
             </div>
 
             <div className="mt-2.5 flex items-center gap-2.5">
-              <a href="tel:+201200717135" className="text-sm hover:text-lime">+20 120 071 7135</a>
-              <a href="https://wa.me/201200717135" target="_blank" rel="noreferrer" aria-label="Message me on WhatsApp" title="Message me on WhatsApp" className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border border-white/10 text-white/50 transition hover:border-lime hover:bg-white/5 hover:text-lime">
+              <a href="tel:+201200717135" className="text-sm hover:text-signal-light">+20 120 071 7135</a>
+              <a href="https://wa.me/201200717135" target="_blank" rel="noreferrer" aria-label="Message me on WhatsApp" title="Message me on WhatsApp" className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border border-white/10 text-white/50 transition hover:border-signal-light hover:bg-white/5 hover:text-signal-light">
                 <WhatsAppIcon />
               </a>
             </div>
 
             <div className="mt-10 grid grid-cols-2 gap-2">
               {links.map(([label, url]) => (
-                <a key={label} href={url} target="_blank" rel="noreferrer" className="rounded-xl border border-white/10 px-4 py-3 font-mono text-[10px] text-white/50 transition hover:border-lime hover:text-lime">{label} ↗</a>
+                <a key={label} href={url} target="_blank" rel="noreferrer" className="rounded-xl border border-white/10 px-4 py-3 font-mono text-[10px] text-white/50 transition hover:border-signal-light hover:text-signal-light">{label} ↗</a>
               ))}
             </div>
           </div>
         </div>
-        <div className="flex flex-col justify-between gap-2 pt-7 font-mono text-[9px] uppercase tracking-wider text-white/25 sm:flex-row">
+        <div className="flex flex-col justify-between gap-2 pt-7 font-mono text-[9px] uppercase tracking-wider text-white/50 sm:flex-row">
           <span>© {new Date().getFullYear()} Steven Ayman</span>
           <span>AI systems · Egypt · Built with intent</span>
         </div>

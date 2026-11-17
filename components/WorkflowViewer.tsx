@@ -79,11 +79,11 @@ export default function WorkflowViewer({ src, alt, title }: { src: string; alt: 
     else frame.current?.requestFullscreen?.().catch(() => setFull(f => !f));
   };
 
-  const btn = 'grid h-9 min-w-9 place-items-center rounded-full border border-white/20 px-2.5 text-sm font-bold text-white/85 transition-colors hover:border-amber hover:text-amber';
+  const btn = 'grid h-9 min-w-9 place-items-center rounded-full border border-white/20 px-2.5 text-sm font-bold text-white/85 transition-colors hover:border-signal-light hover:text-signal-light';
 
-  return <div ref={frame} className={`flex flex-col overflow-hidden bg-[#1c1d22] ${full ? 'fixed inset-0 z-[100]' : 'rounded-2xl border border-ink shadow-[0_24px_60px_rgba(27,38,50,.18)]'}`}>
+  return <div ref={frame} className={`flex flex-col overflow-hidden bg-[#1c1d22] ${full ? 'fixed inset-0 z-[100]' : 'rounded-2xl border border-ink shadow-[0_24px_60px_rgba(14,15,26,.18)]'}`}>
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5">
-      <div className="flex min-w-0 items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#ff6d5a]" /><i className="h-2.5 w-2.5 rounded-full bg-amber" /><i className="h-2.5 w-2.5 rounded-full bg-[#22c55e]" /><span className="ml-3 truncate font-mono text-[11px] text-white/60">n8n · {title}</span></div>
+      <div className="flex min-w-0 items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#ff6d5a]" /><i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><i className="h-2.5 w-2.5 rounded-full bg-[#22c55e]" /><span className="ml-3 truncate font-mono text-[11px] text-white/60">n8n · {title}</span></div>
       <div className="flex items-center gap-1.5" role="toolbar" aria-label="Canvas controls">
         <button type="button" className={btn} onClick={() => zoomAt(1 / 1.25)} aria-label="Zoom out">−</button>
         <span className="w-12 text-center font-mono text-[11px] text-white/70">{Math.round(view.k * 100)}%</span>

@@ -10,52 +10,24 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['var(--font-manrope)', 'sans-serif'],
+        display: ['var(--font-space-grotesk)', 'sans-serif'],
         sans:  ['var(--font-inter)', 'sans-serif'],
         body:  ['var(--font-inter)', 'sans-serif'],
         mono:  ['var(--font-jetbrains-mono)', 'monospace'],
       },
       colors: {
-        // Core palette
-        cream:  '#f0ebe3',
-        'cream-dark': '#e8e0d5',
-        canvas: '#faf8f5',
-        dark:   '#1a1a1a',
-        muted:  '#6b7280',
-        paper: '#EEE9DF',
-        ink: '#1B2632',
-        mist: '#f1f3ed',
-        slate: '#2C3B4D',
-        rust: '#A35139',
-        amber: '#FFB162',
-        stone: '#C9C1B1',
-        lime: '#b7ff5a',
-        green: '#347a53',
+        // Brand palette (Steven Tawfik brand identity v1). Ink and Paper do most of the work;
+        // Signal is for one thing per screen (main button, links, the loop).
+        signal: '#2A44E0',
+        'signal-hover': '#2039C9',
+        'signal-light': '#8C9BFF', // accent on Ink
+        ink: '#0E0F1A',
+        paper: '#F6F6F3',
+        slate: '#3D3F4D',
 
-        // Orange accent
-        orange: {
-          DEFAULT: '#347a53',
-          dark:    '#285f41',
-          light:   '#edf7f0',
-          border:  '#b8dac5',
-        },
-
-        // Category colors (kept for badges on detail page)
-        ai:       '#0d9488',
-        n8n:      '#347a53',
-        serenoil: '#16a34a',
-        web:      '#2563eb',
-        yt:       '#dc2626',
-
-        // Status
-        done:  '#16a34a',
-        wip:   '#347a53',
-        study: '#2563eb',
-
-        // Admin surfaces (keep slightly dark for contrast)
-        surface: '#f9fafb',
-        card:    '#ffffff',
-        border:  '#e5e7eb',
+        // Neutrals derived from Ink/Paper
+        mist: '#EDEDE8',  // soft fills: badges, inputs
+        stone: '#DCDCD5', // hairlines, dividers, quiet borders
       },
       fontSize: {
         '8xl': '6rem',

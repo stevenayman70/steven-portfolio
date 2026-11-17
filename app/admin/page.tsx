@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import type { Project, Category, Status } from '@/lib/types';
 import { CATEGORY_META } from '@/lib/types';
+import BrandLogo from '@/components/BrandLogo';
 
 // ── Helpers ──────────────────────────────────────────────────
 function autoSlug(title: string): string {
@@ -40,19 +41,19 @@ function PasswordGate({ onAuth }: { onAuth: (pw: string) => void }) {
   }
 
   return (
-    <div className="min-h-screen bg-cream flex items-center justify-center p-4">
+    <div className="min-h-screen bg-mist flex items-center justify-center p-4">
       <div className="w-full max-w-sm bg-white border border-black/5 rounded-2xl p-8 text-center shadow-sm">
         <div className="text-4xl mb-5">🔐</div>
-        <h2 className="font-bold text-xl text-dark mb-2">Admin Access</h2>
-        <p className="text-sm text-muted mb-6">Enter your admin password to manage projects.</p>
+        <h2 className="font-bold text-xl text-ink mb-2">Admin Access</h2>
+        <p className="text-sm text-slate mb-6">Enter your admin password to manage projects.</p>
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <input
             type="password" value={pw} onChange={e => setPw(e.target.value)}
             placeholder="Password" autoComplete="current-password"
-            className="w-full px-3 py-2.5 bg-cream border border-black/10 rounded-xl text-dark text-sm focus:outline-none focus:ring-2 focus:ring-orange"
+            className="w-full px-3 py-2.5 bg-mist border border-black/10 rounded-xl text-ink text-sm focus:outline-none focus:ring-2 focus:ring-signal"
           />
           <button type="submit" disabled={busy || !pw}
-            className="w-full py-2.5 bg-orange hover:bg-orange-dark text-white font-bold text-sm rounded-xl disabled:opacity-50 transition-colors">
+            className="w-full py-2.5 bg-signal hover:bg-signal-hover text-white font-bold text-sm rounded-xl disabled:opacity-50 transition-colors">
             {busy ? 'Checking…' : 'Enter'}
           </button>
           {err && <p className="text-red-500 text-xs font-medium">Incorrect password. Try again.</p>}
@@ -72,11 +73,11 @@ function TagInput({ value, onChange }: { value: string[]; onChange: (v: string[]
   }
   return (
     <div
-      className="flex flex-wrap gap-1.5 min-h-[42px] px-2 py-2 bg-cream border border-black/10 rounded-xl focus-within:ring-2 focus-within:ring-orange cursor-text"
+      className="flex flex-wrap gap-1.5 min-h-[42px] px-2 py-2 bg-mist border border-black/10 rounded-xl focus-within:ring-2 focus-within:ring-signal cursor-text"
       onClick={() => document.getElementById('tag-input-field')?.focus()}
     >
       {value.map((t, i) => (
-        <span key={t} className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-orange/10 rounded-full text-xs text-orange font-semibold">
+        <span key={t} className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-signal/10 rounded-full text-xs text-signal font-semibold">
           {t}
           <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} className="opacity-60 hover:opacity-100 leading-none">×</button>
         </span>
@@ -88,7 +89,7 @@ function TagInput({ value, onChange }: { value: string[]; onChange: (v: string[]
           if (e.key === 'Backspace' && !input && value.length) onChange(value.slice(0, -1));
         }}
         placeholder={value.length === 0 ? 'e.g. n8n, Claude API… (Enter to add)' : ''}
-        className="border-none bg-transparent text-dark text-sm outline-none flex-1 min-w-[100px] py-0.5"
+        className="border-none bg-transparent text-ink text-sm outline-none flex-1 min-w-[100px] py-0.5"
       />
     </div>
   );
@@ -139,8 +140,8 @@ function ProjectForm({ initial, onSave, onCancel, showToast }: FormProps) {
     }
   }
 
-  const inp = 'px-3 py-2 bg-cream border border-black/10 rounded-xl text-dark text-sm focus:outline-none focus:ring-2 focus:ring-orange w-full';
-  const lbl = 'text-xs font-bold text-muted uppercase tracking-wide';
+  const inp = 'px-3 py-2 bg-mist border border-black/10 rounded-xl text-ink text-sm focus:outline-none focus:ring-2 focus:ring-signal w-full';
+  const lbl = 'text-xs font-bold text-slate uppercase tracking-wide';
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault(); setError('');
@@ -159,9 +160,9 @@ function ProjectForm({ initial, onSave, onCancel, showToast }: FormProps) {
 
   return (
     <div className="bg-white border border-black/5 rounded-2xl overflow-hidden shadow-sm">
-      <div className="flex items-center justify-between px-6 py-4 border-b border-black/5 bg-cream">
-        <h2 className="font-bold text-lg text-dark">{isEdit ? 'Edit Project' : 'Add Project'}</h2>
-        <button onClick={onCancel} className="text-sm text-muted hover:text-dark px-3 py-1.5 rounded-xl hover:bg-cream-dark transition-colors">← Back</button>
+      <div className="flex items-center justify-between px-6 py-4 border-b border-black/5 bg-mist">
+        <h2 className="font-bold text-lg text-ink">{isEdit ? 'Edit Project' : 'Add Project'}</h2>
+        <button onClick={onCancel} className="text-sm text-slate hover:text-ink px-3 py-1.5 rounded-xl hover:bg-stone transition-colors">← Back</button>
       </div>
       <form onSubmit={handleSubmit} className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="flex flex-col gap-1.5">
@@ -209,13 +210,13 @@ function ProjectForm({ initial, onSave, onCancel, showToast }: FormProps) {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading}
-              className="flex-shrink-0 px-4 py-2 bg-cream border border-black/10 rounded-xl text-sm font-semibold text-dark hover:bg-cream-dark disabled:opacity-50 transition-colors whitespace-nowrap"
+              className="flex-shrink-0 px-4 py-2 bg-mist border border-black/10 rounded-xl text-sm font-semibold text-ink hover:bg-stone disabled:opacity-50 transition-colors whitespace-nowrap"
             >
               {uploading ? 'Uploading…' : '📁 Upload'}
             </button>
           </div>
           {thumb && (
-            <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-black/10 bg-cream mt-1">
+            <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-black/10 bg-mist mt-1">
               <img src={thumb} alt="preview" className="w-full h-full object-cover" />
               <button
                 type="button"
@@ -231,18 +232,18 @@ function ProjectForm({ initial, onSave, onCancel, showToast }: FormProps) {
         <div className="flex flex-col gap-1.5"><label className={lbl}>Sort Order</label><input className={inp} value={sortOrder} onChange={e => setSortOrder(e.target.value)} type="number" min="0" placeholder="0" /></div>
 
         <div className="sm:col-span-2 flex items-center justify-between py-2 border-t border-black/5">
-          <span className="text-sm font-medium text-dark">Featured project</span>
+          <span className="text-sm font-medium text-ink">Featured project</span>
           <label className="relative inline-flex items-center cursor-pointer">
             <input type="checkbox" checked={featured} onChange={e => setFeatured(e.target.checked)} className="sr-only peer" />
-            <div className="w-10 h-[22px] bg-black/10 rounded-full peer-checked:bg-orange transition-colors after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:w-4 after:h-4 after:transition-transform peer-checked:after:translate-x-[18px]" />
+            <div className="w-10 h-[22px] bg-black/10 rounded-full peer-checked:bg-signal transition-colors after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:w-4 after:h-4 after:transition-transform peer-checked:after:translate-x-[18px]" />
           </label>
         </div>
 
         {error && <div className="sm:col-span-2 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm">{error}</div>}
 
         <div className="sm:col-span-2 flex justify-end gap-3 pt-4 border-t border-black/5">
-          <button type="button" onClick={onCancel} className="px-4 py-2 text-sm border border-black/10 text-muted rounded-xl hover:bg-cream transition-colors">Cancel</button>
-          <button type="submit" disabled={busy} className="px-5 py-2 text-sm bg-orange hover:bg-orange-dark text-white font-bold rounded-xl disabled:opacity-50 transition-colors">
+          <button type="button" onClick={onCancel} className="px-4 py-2 text-sm border border-black/10 text-slate rounded-xl hover:bg-mist transition-colors">Cancel</button>
+          <button type="submit" disabled={busy} className="px-5 py-2 text-sm bg-signal hover:bg-signal-hover text-white font-bold rounded-xl disabled:opacity-50 transition-colors">
             {busy ? 'Saving…' : isEdit ? 'Update Project' : 'Save Project'}
           </button>
         </div>
@@ -283,19 +284,19 @@ function ProjectTable({ projects, onEdit, onDelete, onAdd }: TableProps) {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <div><h1 className="font-black text-2xl text-dark">Projects</h1><p className="text-sm text-muted mt-0.5">Manage your portfolio content</p></div>
-        <button onClick={onAdd} className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-orange hover:bg-orange-dark text-white text-sm font-bold rounded-full transition-colors">+ Add Project</button>
+        <div><h1 className="font-black text-2xl text-ink">Projects</h1><p className="text-sm text-slate mt-0.5">Manage your portfolio content</p></div>
+        <button onClick={onAdd} className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-signal hover:bg-signal-hover text-white text-sm font-bold rounded-full transition-colors">+ Add Project</button>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
         {[
-          { label: 'Total',       value: stats.total, cls: 'text-dark'        },
+          { label: 'Total',       value: stats.total, cls: 'text-ink'        },
           { label: 'Completed',   value: stats.done,  cls: 'text-green-600'   },
           { label: 'In Progress', value: stats.wip,   cls: 'text-amber-600'   },
-          { label: 'Featured',    value: stats.feat,  cls: 'text-orange'      },
+          { label: 'Featured',    value: stats.feat,  cls: 'text-signal'      },
         ].map(s => (
           <div key={s.label} className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
-            <div className="text-xs text-muted uppercase tracking-wide font-semibold mb-1.5">{s.label}</div>
+            <div className="text-xs text-slate uppercase tracking-wide font-semibold mb-1.5">{s.label}</div>
             <div className={`text-3xl font-black ${s.cls}`}>{s.value}</div>
           </div>
         ))}
@@ -305,15 +306,15 @@ function ProjectTable({ projects, onEdit, onDelete, onAdd }: TableProps) {
       <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm mb-4 flex flex-col gap-3">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm">🔍</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate text-sm">🔍</span>
             <input
               value={query} onChange={e => setQuery(e.target.value)}
               placeholder="Search by title or slug…"
-              className="w-full pl-9 pr-3 py-2 bg-cream border border-black/10 rounded-xl text-dark text-sm focus:outline-none focus:ring-2 focus:ring-orange"
+              className="w-full pl-9 pr-3 py-2 bg-mist border border-black/10 rounded-xl text-ink text-sm focus:outline-none focus:ring-2 focus:ring-signal"
             />
           </div>
           <select value={statFilter} onChange={e => setStatFilter(e.target.value as StatusFilter)}
-            className="px-3 py-2 bg-cream border border-black/10 rounded-xl text-dark text-sm focus:outline-none focus:ring-2 focus:ring-orange sm:w-44">
+            className="px-3 py-2 bg-mist border border-black/10 rounded-xl text-ink text-sm focus:outline-none focus:ring-2 focus:ring-signal sm:w-44">
             <option value="all">All Statuses</option>
             <option value="Completed">Completed</option>
             <option value="In Progress">In Progress</option>
@@ -322,13 +323,13 @@ function ProjectTable({ projects, onEdit, onDelete, onAdd }: TableProps) {
           <button
             onClick={() => setFeatOnly(v => !v)}
             className={`px-4 py-2 text-sm font-semibold rounded-xl border whitespace-nowrap transition-colors ${
-              featOnly ? 'bg-orange/10 border-orange text-orange' : 'bg-cream border-black/10 text-muted hover:text-dark'
+              featOnly ? 'bg-signal/10 border-signal text-signal' : 'bg-mist border-black/10 text-slate hover:text-ink'
             }`}
           >
             ★ Featured only
           </button>
           {hasActiveFilters && (
-            <button onClick={clearFilters} className="px-4 py-2 text-sm font-semibold text-muted hover:text-dark whitespace-nowrap">
+            <button onClick={clearFilters} className="px-4 py-2 text-sm font-semibold text-slate hover:text-ink whitespace-nowrap">
               Clear
             </button>
           )}
@@ -338,7 +339,7 @@ function ProjectTable({ projects, onEdit, onDelete, onAdd }: TableProps) {
           <button
             onClick={() => setCatFilter('all')}
             className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-              catFilter === 'all' ? 'bg-dark text-cream border-dark' : 'bg-cream text-muted border-black/10 hover:text-dark'
+              catFilter === 'all' ? 'bg-ink text-mist border-ink' : 'bg-mist text-slate border-black/10 hover:text-ink'
             }`}
           >
             All <span className="opacity-70">{projects.length}</span>
@@ -350,7 +351,7 @@ function ProjectTable({ projects, onEdit, onDelete, onAdd }: TableProps) {
                 key={key}
                 onClick={() => setCatFilter(key)}
                 className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                  catFilter === key ? 'bg-dark text-cream border-dark' : 'bg-cream text-muted border-black/10 hover:text-dark'
+                  catFilter === key ? 'bg-ink text-mist border-ink' : 'bg-mist text-slate border-black/10 hover:text-ink'
                 }`}
               >
                 {meta.icon} {meta.label} <span className="opacity-70">{count}</span>
@@ -362,42 +363,42 @@ function ProjectTable({ projects, onEdit, onDelete, onAdd }: TableProps) {
 
       <div className="bg-white border border-black/5 rounded-2xl overflow-hidden shadow-sm">
         <div className="px-5 py-4 border-b border-black/5 flex items-center justify-between">
-          <h3 className="font-bold text-sm text-dark">All Projects</h3>
-          <span className="text-xs text-muted font-medium">{filtered.length} of {projects.length}</span>
+          <h3 className="font-bold text-sm text-ink">All Projects</h3>
+          <span className="text-xs text-slate font-medium">{filtered.length} of {projects.length}</span>
         </div>
         {projects.length === 0 ? (
-          <div className="py-16 text-center text-muted text-sm font-medium">No projects yet. Add your first one!</div>
+          <div className="py-16 text-center text-slate text-sm font-medium">No projects yet. Add your first one!</div>
         ) : filtered.length === 0 ? (
-          <div className="py-16 text-center text-muted text-sm font-medium">No projects match these filters.</div>
+          <div className="py-16 text-center text-slate text-sm font-medium">No projects match these filters.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-cream">
+                <tr className="bg-mist">
                   {['Thumb', 'Title', 'Category', 'Status', 'Featured', 'Actions'].map(h => (
-                    <th key={h} className="text-left px-5 py-3 text-xs font-bold text-muted uppercase tracking-wider border-b border-black/5">{h}</th>
+                    <th key={h} className="text-left px-5 py-3 text-xs font-bold text-slate uppercase tracking-wider border-b border-black/5">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {filtered.map(p => (
-                  <tr key={p.id} className="border-b border-black/5 hover:bg-cream/50 transition-colors">
+                  <tr key={p.id} className="border-b border-black/5 hover:bg-mist/50 transition-colors">
                     <td className="px-5 py-3.5">
                       {p.thumbnail_url
                         ? <img src={p.thumbnail_url} alt="" className="w-14 h-9 object-cover rounded-lg" />
-                        : <div className="w-14 h-9 flex items-center justify-center bg-cream rounded-lg text-xl">{CATEGORY_META[p.category].icon}</div>}
+                        : <div className="w-14 h-9 flex items-center justify-center bg-mist rounded-lg text-xl">{CATEGORY_META[p.category].icon}</div>}
                     </td>
                     <td className="px-5 py-3.5">
-                      <div className="font-bold text-sm text-dark">{p.title}</div>
-                      <div className="text-xs text-muted font-mono mt-0.5">{p.slug}</div>
+                      <div className="font-bold text-sm text-ink">{p.title}</div>
+                      <div className="text-xs text-slate font-mono mt-0.5">{p.slug}</div>
                     </td>
                     <td className="px-5 py-3.5"><span className={`badge ${CATEGORY_META[p.category].badgeClass}`}>{CATEGORY_META[p.category].icon} {CATEGORY_META[p.category].label}</span></td>
                     <td className="px-5 py-3.5"><span className={`badge badge-${statusKey(p.status)}`}>{p.status}</span></td>
-                    <td className="px-5 py-3.5">{p.featured ? <span className="w-2 h-2 bg-orange rounded-full inline-block" /> : <span className="text-muted">—</span>}</td>
+                    <td className="px-5 py-3.5">{p.featured ? <span className="w-2 h-2 bg-signal rounded-full inline-block" /> : <span className="text-slate">—</span>}</td>
                     <td className="px-5 py-3.5">
                       <div className="flex gap-1.5">
-                        <button onClick={() => onEdit(p)} className="px-3 py-1 text-xs border border-black/10 rounded-lg text-muted hover:text-orange hover:border-orange transition-colors font-medium">Edit</button>
-                        <button onClick={() => onDelete(p)} className="px-3 py-1 text-xs border border-black/10 rounded-lg text-muted hover:text-red-500 hover:border-red-300 transition-colors font-medium">Delete</button>
+                        <button onClick={() => onEdit(p)} className="px-3 py-1 text-xs border border-black/10 rounded-lg text-slate hover:text-signal hover:border-signal transition-colors font-medium">Edit</button>
+                        <button onClick={() => onDelete(p)} className="px-3 py-1 text-xs border border-black/10 rounded-lg text-slate hover:text-red-500 hover:border-red-300 transition-colors font-medium">Delete</button>
                       </div>
                     </td>
                   </tr>
@@ -441,11 +442,12 @@ export default function AdminPage() {
   if (!authed) return <PasswordGate onAuth={handleAuth} />;
 
   return (
-    <div className="min-h-screen bg-cream flex">
+    <div className="min-h-screen bg-mist flex">
       {/* Sidebar */}
       <aside className="w-52 flex-shrink-0 bg-white border-r border-black/5 flex flex-col py-5 sticky top-0 h-screen hidden sm:flex shadow-sm">
-        <div className="px-5 pb-5 border-b border-black/5 font-black text-lg text-dark">
-          steven<span className="text-orange">.</span>admin
+        <div className="px-5 pb-5 border-b border-black/5 text-ink">
+          <BrandLogo className="text-base" />
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-[.16em] text-slate">admin</p>
         </div>
         <nav className="flex-1 p-3 mt-2 flex flex-col gap-0.5">
           {[
@@ -455,18 +457,18 @@ export default function AdminPage() {
             <button key={item.id}
               onClick={() => { if (item.id === 'form') { setEditing(null); setView('form'); } else setView('list'); }}
               className={`flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
-                view === item.id ? 'bg-orange/10 text-orange' : 'text-muted hover:text-dark hover:bg-cream'
+                view === item.id ? 'bg-signal/10 text-signal' : 'text-slate hover:text-ink hover:bg-mist'
               }`}>
               <span>{item.icon}</span> {item.label}
             </button>
           ))}
-          <a href="/" className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-sm font-semibold text-muted hover:text-dark hover:bg-cream transition-colors">
+          <a href="/" className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-sm font-semibold text-slate hover:text-ink hover:bg-mist transition-colors">
             <span>⌂</span> View Site
           </a>
         </nav>
         <div className="p-3 border-t border-black/5">
           <button onClick={() => { sessionStorage.clear(); setAuthed(false); }}
-            className="flex items-center gap-2 w-full px-3 py-2 rounded-xl text-sm font-medium text-muted hover:text-red-500 hover:bg-red-50 transition-colors">
+            className="flex items-center gap-2 w-full px-3 py-2 rounded-xl text-sm font-medium text-slate hover:text-red-500 hover:bg-red-50 transition-colors">
             ↩ Log Out
           </button>
         </div>
@@ -491,10 +493,10 @@ export default function AdminPage() {
       {pending && (
         <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
           <div className="bg-white border border-black/5 rounded-2xl p-8 max-w-sm w-full text-center shadow-xl">
-            <h3 className="font-black text-lg text-dark mb-3">Delete Project</h3>
-            <p className="text-sm text-muted mb-6">Delete &ldquo;{pending.title}&rdquo;? This cannot be undone.</p>
+            <h3 className="font-black text-lg text-ink mb-3">Delete Project</h3>
+            <p className="text-sm text-slate mb-6">Delete &ldquo;{pending.title}&rdquo;? This cannot be undone.</p>
             <div className="flex gap-3 justify-center">
-              <button onClick={() => setPending(null)} className="px-5 py-2 text-sm border border-black/10 rounded-full text-muted hover:bg-cream transition-colors font-medium">Cancel</button>
+              <button onClick={() => setPending(null)} className="px-5 py-2 text-sm border border-black/10 rounded-full text-slate hover:bg-mist transition-colors font-medium">Cancel</button>
               <button onClick={confirmDelete} className="px-5 py-2 text-sm bg-red-500 hover:bg-red-600 text-white font-bold rounded-full transition-colors">Delete</button>
             </div>
           </div>

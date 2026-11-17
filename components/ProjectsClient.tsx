@@ -40,13 +40,13 @@ export default function ProjectsClient({ initialProjects }: Props) {
   );
 
   return (
-    <section id="projects" className="bg-cream py-20">
+    <section id="projects" className="bg-mist py-20">
       <div className="max-w-6xl mx-auto px-6">
 
         {/* Section heading */}
         <div className="mb-10">
-          <p className="text-orange font-bold text-sm uppercase tracking-widest mb-2">Selected</p>
-          <h2 className="text-5xl md:text-6xl font-black text-dark">Projects</h2>
+          <p className="text-signal font-bold text-sm uppercase tracking-widest mb-2">Selected</p>
+          <h2 className="text-5xl md:text-6xl font-black text-ink">Projects</h2>
         </div>
 
         {/* Filter pills */}
@@ -57,14 +57,14 @@ export default function ProjectsClient({ initialProjects }: Props) {
               onClick={() => setActive(f.value)}
               className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-150 ${
                 active === f.value
-                  ? 'bg-dark text-cream border-dark'
-                  : 'bg-white text-muted border-black/10 hover:border-dark/30 hover:text-dark'
+                  ? 'bg-ink text-mist border-ink'
+                  : 'bg-white text-slate border-black/10 hover:border-ink/30 hover:text-ink'
               }`}
             >
               {f.icon && <span>{f.icon}</span>}
               {f.label}
               <span className={`text-[11px] px-1.5 py-0.5 rounded-full font-bold ${
-                active === f.value ? 'bg-white/20 text-cream' : 'bg-cream text-muted'
+                active === f.value ? 'bg-white/20 text-mist' : 'bg-mist text-slate'
               }`}>
                 {counts[f.value] ?? 0}
               </span>
@@ -74,7 +74,7 @@ export default function ProjectsClient({ initialProjects }: Props) {
 
         {/* List */}
         {filtered.length === 0 ? (
-          <div className="text-center py-20 text-muted">
+          <div className="text-center py-20 text-slate">
             <div className="text-5xl mb-4">🔍</div>
             <p className="text-sm font-medium">No projects in this category yet.</p>
           </div>

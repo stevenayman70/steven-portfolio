@@ -5,30 +5,30 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body { @apply bg-paper text-ink antialiased; font-family: var(--font-inter), sans-serif; }
-  ::selection { background: #FFB162; color: #1B2632; }
+  ::selection { background: #8C9BFF; color: #0E0F1A; }
   ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: #101613; }
-  ::-webkit-scrollbar-thumb { background: #536057; border-radius: 99px; }
-  :focus-visible { @apply outline-none ring-2 ring-rust ring-offset-2 ring-offset-paper; }
+  ::-webkit-scrollbar-track { background: #0E0F1A; }
+  ::-webkit-scrollbar-thumb { background: #3D3F4D; border-radius: 99px; }
+  :focus-visible { @apply outline-none ring-2 ring-signal ring-offset-2 ring-offset-paper; }
 }
 
 @layer components {
   .eyebrow { @apply font-mono text-[11px] uppercase tracking-[.16em] text-slate; }
   .section-title { @apply max-w-4xl font-display text-4xl font-extrabold leading-[1.02] tracking-[-.045em] text-ink sm:text-6xl; }
   .badge { @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-mist px-2.5 py-1 text-[11px] font-bold; }
-  .badge-ai, .badge-n8n, .badge-serenoil, .badge-web, .badge-youtube { @apply text-green; }
-  .badge-done { @apply text-green; }
-  .badge-wip { @apply text-green; }
-  .badge-case { @apply text-green; }
+  .badge-ai, .badge-n8n, .badge-serenoil, .badge-web, .badge-youtube { @apply text-ink; }
+  .badge-done { @apply text-ink; }
+  .badge-wip { @apply text-ink; }
+  .badge-case { @apply text-ink; }
   .tag { @apply inline-block rounded-full border border-ink/10 bg-white px-2.5 py-1 text-xs text-slate; }
 }
 
 .hero-grid { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 64px 64px; }
 .orb { position: absolute; border-radius: 9999px; opacity: .1; pointer-events: none; }
-.orb-one { width: 28rem; height: 28rem; background: radial-gradient(circle, #b7ff5a 0, transparent 70%); top: 7rem; right: -8rem; }
-.orb-two { width: 20rem; height: 20rem; background: radial-gradient(circle, #5ae0ff 0, transparent 70%); bottom: -8rem; left: 15%; }
+.orb-one { width: 28rem; height: 28rem; background: radial-gradient(circle, #2A44E0 0, transparent 70%); top: 7rem; right: -8rem; }
+.orb-two { width: 20rem; height: 20rem; background: radial-gradient(circle, #8C9BFF 0, transparent 70%); bottom: -8rem; left: 15%; }
 
-.scroll-progress { position: fixed; inset: 0 0 auto; z-index: 100; height: 2px; background: #A35139; transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.scroll-progress { position: fixed; inset: 0 0 auto; z-index: 100; height: 2px; background: #2A44E0; transform: scaleX(0); transform-origin: left; pointer-events: none; }
 .reveal-on-scroll { opacity: 0; transform: translateY(34px); transition: opacity .85s cubic-bezier(.2,.75,.25,1), transform .85s cubic-bezier(.2,.75,.25,1); }
 .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
 .signal-dot { animation: signalPulse 1.8s ease-in-out infinite; }
@@ -47,7 +47,12 @@
   .scroll-progress { display: none; }
 }
 
-.prose { --tw-prose-body:#2C3B4D; --tw-prose-headings:#1B2632; --tw-prose-links:#A35139; --tw-prose-bold:#1B2632; --tw-prose-code:#A35139; --tw-prose-pre-bg:#1B2632; --tw-prose-pre-code:#EEE9DF; }
+.prose { --tw-prose-body:#3D3F4D; --tw-prose-headings:#0E0F1A; --tw-prose-links:#2A44E0; --tw-prose-bold:#0E0F1A; --tw-prose-code:#2A44E0; --tw-prose-pre-bg:#0E0F1A; --tw-prose-pre-code:#F6F6F3; }
+
+/* Brand loop mark: two-tone, colours follow the surface (Signal + Ink on light, Signal Light + white on Ink). */
+.brand-mark { --loop-a: #2A44E0; --loop-b: #0E0F1A; }
+.brand-mark-dark { --loop-a: #8C9BFF; --loop-b: #FFFFFF; }
+.brand-mark svg { display: block; height: 100%; width: auto; fill: none; stroke-width: 9; stroke-linecap: round; }
 
 /* Compact cards: image + headline; hovering grows the card and pushes content below (always open on touch screens). */
 .reveal-panel { border: 0 !important; box-shadow: none !important; background: transparent !important; }
