@@ -17,9 +17,9 @@ function InstagramIcon() {
 
 const socials = [
   { label: 'GitHub', url: 'https://github.com/stevenayman70', Icon: GitHubIcon },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/steven-ayman-tawfik-484119224/', Icon: LinkedInIcon },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/steven-ayman-tawfik-484119224', Icon: LinkedInIcon },
   { label: 'YouTube', url: 'https://www.youtube.com/@stevenayman9818', Icon: YouTubeIcon },
-  { label: 'Instagram', url: 'https://www.instagram.com/steventawfik/', Icon: InstagramIcon },
+  { label: 'Instagram', url: 'https://www.instagram.com/steventawfik', Icon: InstagramIcon },
 ];
 
 export default function Nav() {

@@ -1,8 +1,9 @@
 const links = [
-  ['LinkedIn', 'https://www.linkedin.com/in/steven-ayman-tawfik-484119224/'],
+  ['LinkedIn', 'https://www.linkedin.com/in/steven-ayman-tawfik-484119224'],
   ['GitHub', 'https://github.com/stevenayman70'],
   ['YouTube', 'https://www.youtube.com/@stevenayman9818'],
-  ['Instagram', 'https://www.instagram.com/steventawfik/'],
+  ['Instagram', 'https://www.instagram.com/steventawfik'],
+  ['Facebook', 'https://www.facebook.com/profile.php?id=61592631208307'],
 ];
 
 function MailIcon() {

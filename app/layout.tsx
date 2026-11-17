@@ -8,9 +8,9 @@ const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variabl
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], weight: ['400'], variable: '--font-jetbrains-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Steven Tawfik — AI Automation Engineer',
-  description: 'AI automation engineer and founder of Steven Tawfik, Vida AI and Serenoil, building businesses that run on AI.',
-  openGraph: { title: 'Steven Tawfik — AI Automation Engineer', description: 'AI automation engineer and founder of Steven Tawfik, Vida AI and Serenoil.', type: 'website' },
+  title: 'Steven Tawfik — AI Automation Engineer & AI Systems Builder',
+  description: 'AI Automation Engineer & AI Systems Builder, founder of Vida AI and Serenoil. I build AI agents and automation systems, and I teach people how to use AI at work.',
+  openGraph: { title: 'Steven Tawfik — AI Automation Engineer & AI Systems Builder', description: 'I build AI agents and automation systems, and I teach people how to use AI at work. Founder of Vida AI and Serenoil.', type: 'website' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

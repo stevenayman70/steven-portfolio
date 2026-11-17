@@ -1,24 +1,26 @@
-import { aboutFacts, credentials, roles, toolkit } from '@/lib/portfolio-content';
+import { aboutFacts, background, certificates, credentials, links, roles, toolkit } from '@/lib/portfolio-content';
 
 export default function AboutSection() {
   return <>
     <section id="about" className="scroll-mt-20 border-t border-stone px-4 py-16 sm:px-5 sm:py-24"><div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
       <div className="relative mx-auto w-full max-w-sm lg:sticky lg:top-24">
         <div className="overflow-hidden rounded-2xl border border-stone bg-stone/30 shadow-[0_24px_60px_rgba(27,38,50,.14)]"><img src="/me.jpeg" alt="Steven Ayman Tawfik" className="aspect-[4/5] w-full object-cover object-[center_24%]" /></div>
-        <div className="absolute -bottom-5 left-5 right-5 rounded-xl bg-ink p-4 text-paper shadow-xl"><p className="eyebrow text-amber">AI Automation Engineer</p><p className="mt-1.5 font-display text-lg font-bold">Steven Ayman Tawfik</p></div>
+        <div className="absolute -bottom-5 left-5 right-5 rounded-xl bg-ink p-4 text-paper shadow-xl"><p className="eyebrow text-amber">AI Automation Engineer &amp; AI Systems Builder</p><p className="mt-1.5 font-display text-lg font-bold">Steven Ayman Tawfik</p></div>
       </div>
       <div className="pt-6 lg:pt-0">
         <p className="eyebrow text-rust">About me</p>
         <h2 className="section-title mt-3">I design the invisible layer that makes a business feel <span className="text-rust">effortless.</span></h2>
         <div className="mt-8 grid gap-6 border-t border-stone pt-7 text-slate md:grid-cols-2">
-          <p className="leading-7">I&apos;m Steven Ayman Tawfik, an AI automation engineer and the founder of <strong className="text-ink">Steven Tawfik</strong>, <strong className="text-ink">Vida AI</strong> and <strong className="text-ink">Serenoil</strong>. I transform repetitive, disconnected processes into systems that understand context, make decisions and act.</p>
+          <p className="leading-7">I&apos;m Steven Ayman Tawfik, an AI automation engineer and AI systems builder, founder of <strong className="text-ink">Vida AI</strong> and <strong className="text-ink">Serenoil</strong>. I build AI agents, RAG and workflow automation that run real businesses, and I teach professionals across the GCC and Egypt to use AI at work.</p>
           <p className="leading-7">My work spans agentic workflows, internal tools, customer operations and AI-enabled web products — with observability and human approval built in.</p>
         </div>
         <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-stone bg-stone sm:grid-cols-3">{[...aboutFacts, ...credentials].map(([label, value]) => <div key={label} className="bg-paper p-4 last:odd:col-span-full"><dt className="eyebrow">{label}</dt><dd className="mt-1.5 text-sm font-bold text-ink">{value}</dd></div>)}</dl>
+        <div className="mt-6"><p className="eyebrow">Anthropic certificates</p><ul className="mt-3 flex flex-wrap gap-2">{certificates.map(c => <li key={c.name}><a href={c.url} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center rounded-full border border-stone px-3 text-xs font-semibold text-ink/80 transition-colors hover:border-rust hover:text-rust">{c.name} ↗</a></li>)}</ul></div>
+        <p className="mt-6 text-xs leading-6 text-slate">{background}</p>
       </div>
     </div></section>
 
-    <section className="px-4 pb-16 sm:px-5 sm:pb-24"><div className="mx-auto max-w-6xl"><p className="eyebrow text-rust">Founder of</p><div className="mt-5 grid overflow-hidden rounded-xl border border-stone sm:grid-cols-3">{[{n:'Steven Tawfik',d:'Personal brand — AI content, ads & AI video',h:'https://www.instagram.com/steventawfik/'},{n:'Vida AI',d:'AI automation agency',h:'https://getvidaai.com'},{n:'Serenoil',d:'Natural oils e-commerce brand, Egypt',h:'https://www.instagram.com/serenoil/'}].map((v,i)=><a key={v.n} href={v.h} target="_blank" rel="noreferrer" className={`min-h-32 p-5 transition-colors hover:bg-white/40 ${i?'border-t border-stone sm:border-l sm:border-t-0':''}`}><h2 className="font-display text-2xl font-extrabold">{v.n}</h2><p className="mt-2 text-sm text-slate">{v.d}</p><span className="mt-4 inline-block text-sm font-bold text-rust">Visit ↗</span></a>)}</div></div></section>
+    <section className="px-4 pb-16 sm:px-5 sm:pb-24"><div className="mx-auto max-w-6xl"><p className="eyebrow text-rust">Founder of</p><div className="mt-5 grid overflow-hidden rounded-xl border border-stone sm:grid-cols-3">{[{n:'Steven Tawfik',d:'Personal brand — AI content, ads & AI video',h:links.instagram},{n:'Vida AI',d:'AI automation agency',h:links.vida},{n:'Serenoil',d:'Cold-pressed jojoba oil e-commerce brand, Egypt',h:links.serenoil}].map((v,i)=><a key={v.n} href={v.h} target="_blank" rel="noreferrer" className={`min-h-32 p-5 transition-colors hover:bg-white/40 ${i?'border-t border-stone sm:border-l sm:border-t-0':''}`}><h2 className="font-display text-2xl font-extrabold">{v.n}</h2><p className="mt-2 text-sm text-slate">{v.d}</p><span className="mt-4 inline-block text-sm font-bold text-rust">Visit ↗</span></a>)}</div></div></section>
 
     <section id="experience" className="scroll-mt-20 bg-ink px-4 py-16 text-paper sm:px-5 sm:py-24"><div className="mx-auto max-w-6xl">
       <p className="eyebrow text-amber">Career timeline</p>

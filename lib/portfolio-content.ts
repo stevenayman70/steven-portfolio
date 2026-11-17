@@ -1,36 +1,46 @@
-export type WorkCategory = 'Build & enablement' | 'Ops & fulfilment' | 'Customer-facing agents' | 'Insight & analysis' | 'Growth & marketing';
-export interface PortfolioCard { title: string; sector: string; metric: string; metricLabel: string; categories: WorkCategory[]; href: string; image: string; imageAlt: string; inside?: string[]; projectCount?: number; }
-export interface CaseStudy { name: string; title: string; tagline: string; body: string; metrics: { value: string; label: string }[]; components?: string[]; image: string; imageAlt: string; }
+export type WorkCategory = 'Client systems' | 'Marketing and content' | 'My own tools';
+// `image` is optional: cards without an approved screenshot render their `flow` as a simple step diagram instead.
+export interface PortfolioCard { title: string; sector: string; result: string; categories: WorkCategory[]; href: string; image?: string; imageAlt?: string; flow?: string[]; inside?: string[]; status?: string; }
+export interface CaseStudy { name: string; title: string; tagline: string; body: string; result: string; components?: string[]; href?: string; image: string; imageAlt: string; }
 
 export const caseStudies: CaseStudy[] = [
-  { name: 'Vida AI', title: 'Our own front desk, run by AI.', tagline: 'An AI front desk that answers clients and books calls around the clock.', body: 'Business owners reach us on WhatsApp, Instagram, Messenger and the website, often outside working hours. Every one of them should be able to get answers and book a free audit at once, with no double-booked calls.', metrics: [{ value: '< 1 min', label: 'First response time (est.)' }, { value: '3 hrs', label: 'Booking admin saved per week (est.)' }], image: '/media/vida-ai-agent/home-desktop.webp', imageAlt: 'getvidaai.com home page' },
-  { name: 'Serenoil', title: 'One brand, run from order to doorstep.', tagline: 'A skincare brand where orders, questions and shipping run automatically.', body: 'One founder, a full-time job, and a brand to run. Every order, question and shipment had to happen without him touching it.', metrics: [{ value: '72%', label: 'Faster delivery processing' }, { value: '8 hrs', label: 'Admin time saved per week (est.)' }], components: ['Storefront', 'AI sales assistant', 'Order-to-shipping automation', 'Owner dashboard & customer records'], image: '/media/serenoil/home-desktop.webp', imageAlt: 'Serenoil storefront home page' },
-  { name: 'Dream Tours', title: 'A travel desk that books itself.', tagline: 'A travel company whose quotes and bookings handle themselves.', body: 'A founder starting a Red Sea travel company on his own had no time to answer every question or keep track of every booking, and hotel prices changed daily.', metrics: [{ value: '60%', label: 'Quote-preparation time reduced (est.)' }, { value: '30%', label: 'After-hours enquiries captured (est.)' }], components: ['Hotel price automation', 'AI booking agent'], image: '/media/travel-agency-website/home-desktop.webp', imageAlt: 'Tour operator home page with the quote request form' },
+  { name: 'Vida AI', title: 'An AI front desk on every channel.', tagline: 'One AI agent answers business owners on WhatsApp, Instagram, Messenger and the website, and books free audit calls with no double bookings.', body: 'Business owners reach Vida AI on every channel, often outside working hours. Each one should get an accurate answer right away and book a free audit on the spot.', result: 'Every message gets an answer at any hour, and audit calls land in the calendar with a Meet link without anyone touching them.', components: ['One agent for every channel', 'Answers from the knowledge base', 'Calendar booking', 'Meetings log'], href: 'https://getvidaai.com', image: '/media/vida-ai-agent/home-desktop.webp', imageAlt: 'getvidaai.com home page' },
+  { name: 'Serenoil', title: 'One brand, run from order to doorstep.', tagline: 'My own skincare brand, where the storefront, customer questions, payments and shipping run automatically.', body: 'One founder, a full-time job, and a brand to run. Every order, question and shipment had to happen without him touching it.', result: 'Orders, questions and shipments run without the founder touching them, and every sale ends up in one ledger.', components: ['Storefront', 'AI sales assistant', 'Order-to-shipping automation', 'Owner dashboard & customer records'], href: 'https://serenoil.com', image: '/media/serenoil/home-desktop.webp', imageAlt: 'Serenoil storefront home page' },
+  { name: 'Dream Tours', title: 'Quotes and bookings that handle themselves.', tagline: 'A booking website, hotel price automation and an AI booking agent for a new travel company on the Red Sea.', body: 'A founder starting a Red Sea travel company on his own had no time to answer every question or track every booking, and hotel prices changed every day.', result: 'Travellers get answers and prices at any hour, so the founder can focus on running the trips.', components: ['Booking website', 'Hotel price automation', 'AI booking agent'], image: '/media/travel-agency-website/home-desktop.webp', imageAlt: 'Travel company home page with the quote request form' },
 ];
 
-
 export const selectedWork: PortfolioCard[] = [
-  { title:'Vida AI', sector:'AI automation agency · Egypt', metric:'< 1 min', metricLabel:'First response time (est.)', categories:['Build & enablement','Customer-facing agents','Ops & fulfilment'], href:'#case-studies', image:'/media/vida-ai-agent/home-desktop.webp', imageAlt:'getvidaai.com home page' },
-  { title:'Serenoil', sector:'Natural skincare e-commerce · Egypt', metric:'72%', metricLabel:'Faster delivery processing', categories:['Build & enablement','Ops & fulfilment','Customer-facing agents','Insight & analysis','Growth & marketing'], href:'#case-studies', image:'/media/serenoil/home-desktop.webp', imageAlt:'Serenoil storefront home page', projectCount:6, inside:['Natural oils brand','Storefront','AI sales assistant','+3 more'] },
-  { title:'QR attendance system — private college, Egypt', sector:'Education · Egypt', metric:'95%', metricLabel:'Attendance processing reduced (est.)', categories:['Build & enablement','Ops & fulfilment'], href:'#contact', image:'/media/gcc-attendance-qr/subject-desktop.webp', imageAlt:'Teacher dashboard: one subject, its students and a one-click 15-minute session' },
-  { title:'Dream Tours', sector:'Tourism & hotel bookings · Egypt', metric:'60%', metricLabel:'Quote-preparation time reduced (est.)', categories:['Build & enablement','Customer-facing agents','Ops & fulfilment','Insight & analysis'], href:'#case-studies', image:'/media/travel-agency-website/home-desktop.webp', imageAlt:'Home page with the quote request form', projectCount:3, inside:['Red Sea hotel booking','Hotel price automation','AI booking agent'] },
-  { title:'Meta ads — e-commerce growth in Egypt & Saudi Arabia', sector:'E-commerce & home services · Egypt & Saudi Arabia', metric:'EGP 760K', metricLabel:'Tracked Egypt e-commerce revenue', categories:['Growth & marketing'], href:'#contact', image:'/media/paid-social-growth/four-clients-v2.webp', imageAlt:'Four anonymized client accounts summarized from campaign and business-result figures', projectCount:4, inside:['E-commerce sales','Home services leads','Skincare e-commerce growth','+1 more'] },
-  { title:'Gym OS', sector:'Fitness clubs · Egypt', metric:'70%', metricLabel:'Front-desk check-in time saved (est.)', categories:['Build & enablement','Ops & fulfilment','Insight & analysis'], href:'#contact', image:'/media/gym-website/home-desktop.webp', imageAlt:'Home page for both Cairo clubs', projectCount:2, inside:['Gym website & membership system','Admin'] },
-  { title:'Civara', sector:'Fashion (clothing) · Egypt', metric:'90%', metricLabel:'Overselling risk reduced (est.)', categories:['Build & enablement','Ops & fulfilment','Customer-facing agents','Insight & analysis'], href:'#contact', image:'/media/fashion-brand/home-desktop.webp', imageAlt:'Civara storefront home page', projectCount:3, inside:['Clothing brand','AI shopping assistant & size finder','Owner dashboard'] },
-  { title:'AI secretary for a hotel general manager — Marsa Alam', sector:'Hospitality · Egypt', metric:'75%', metricLabel:'Brief-preparation time reduced (est.)', categories:['Customer-facing agents','Ops & fulfilment'], href:'#contact', image:'/media/hotel-ai-secretary/voice-to-brief.webp', imageAlt:'Illustration: a GM voice note becomes a department brief (demo data)' },
-  { title:'Dental clinic website — Red Sea', sector:'Healthcare (dental) · Egypt', metric:'40%', metricLabel:'Booking calls reduced (est.)', categories:['Build & enablement','Customer-facing agents'], href:'#contact', image:'/media/dental-clinic-website/home-desktop.webp', imageAlt:'Dental clinic home page' },
-  { title:'Automated gold (XAUUSD) trading system — private trader', sector:'Trading · UAE', metric:'100%', metricLabel:'Rule enforcement coverage (est.)', categories:['Build & enablement'], href:'#contact', image:'/media/gold-trading-bot/risk-control-panel.webp', imageAlt:'Illustration: risk-control panel (demo data)' },
-  { title:'Governance compliance tool — sports club, KSA', sector:'Sports clubs · KSA', metric:'70%', metricLabel:'Governance review time reduced (est.)', categories:['Insight & analysis','Build & enablement'], href:'#contact', image:'/media/sports-club-ksa/governance-workspace.webp', imageAlt:'Illustration: governance evidence mapped against the scoring rubric (demo data)' },
-  { title:'Fitness & longevity personal brand — Saudi Arabia', sector:'Fitness & longevity · Saudi Arabia', metric:'8 hrs', metricLabel:'Owner content admin saved per week (est.)', categories:['Growth & marketing','Build & enablement'], href:'#contact', image:'/media/fitness-brand/home-desktop.webp', imageAlt:'Coach website built to book free calls (details changed for privacy)' },
-  { title:'Maintenance & contracting company — Abu Dhabi', sector:'Maintenance & contracting · UAE', metric:'60%', metricLabel:'Enquiry response time reduced (est.)', categories:['Build & enablement','Customer-facing agents','Growth & marketing'], href:'#contact', image:'/media/contracting-uae/enquiry-flow.webp', imageAlt:'Illustration: every enquiry answered by the AI agent, then logged in the CRM' },
-  { title:'AI lead-generation plan — architecture & interior design studio, Dubai', sector:'Architecture & interior design · UAE', metric:'55', metricLabel:'Instagram posts analysed', categories:['Growth & marketing','Insight & analysis'], href:'#contact', image:'/media/design-studio-dubai/ai-lead-week.webp', imageAlt:'Illustration: one developer becomes a booked call in a week' },
+  // Case studies
+  { title:'Vida AI', sector:'AI automation agency · Egypt', result:'An AI front desk that answers every channel and books audit calls on its own.', categories:['Client systems'], href:'#case-studies', image:'/media/vida-ai-agent/home-desktop.webp', imageAlt:'getvidaai.com home page', inside:['AI front desk','Knowledge base','Calendar booking'] },
+  { title:'Serenoil', sector:'Natural skincare e-commerce · Egypt', result:'Orders, questions and shipments run without the founder touching them.', categories:['Client systems','Marketing and content'], href:'#case-studies', image:'/media/serenoil/home-desktop.webp', imageAlt:'Serenoil storefront home page', inside:['Storefront','AI sales assistant','Order-to-shipping automation','Owner dashboard'] },
+  { title:'Dream Tours', sector:'Tourism & hotel bookings · Egypt', result:'Travellers get answers and prices at any hour, without waiting on the founder.', categories:['Client systems'], href:'#case-studies', image:'/media/travel-agency-website/home-desktop.webp', imageAlt:'Travel company home page with the quote request form', inside:['Booking website','Hotel price automation','AI booking agent'] },
+  // Client systems
+  { title:'Customer support system, clothing brand, UK', sector:'Fashion e-commerce · UK', result:'AI customer service agents handle the brand’s support, with a human for refunds.', categories:['Client systems'], href:'/n8n/clothing-brand-cs-agent', image:'/n8n/cs-agent.svg', imageAlt:'n8n canvas of the customer service AI agents' },
+  { title:'Ad intelligence system, clothing brand, UK', sector:'Fashion e-commerce · UK', result:'Every ad creative is analysed with AI vision and turned into strategy reports.', categories:['Client systems','Marketing and content'], href:'#contact', flow:['Meta ads data','AI vision on every creative','Strategy reports'] },
+  { title:'Enquiry agent, maintenance and contracting company, UAE', sector:'Maintenance & contracting · UAE', result:'An AI agent answers every enquiry and logs it in the CRM.', categories:['Client systems'], href:'#contact', image:'/media/contracting-uae/enquiry-flow.webp', imageAlt:'Illustration: every enquiry answered by the AI agent, then logged in the CRM' },
+  { title:'Real estate lead qualifier', sector:'Real estate · Egypt', result:'Property leads are qualified before a salesperson calls.', categories:['Client systems'], href:'/n8n/real-estate-lead-qualifier', image:'/n8n/real-estate-lead-qualifier.svg', imageAlt:'n8n canvas of the real estate lead qualifier' },
+  { title:'QR attendance system, private college, Egypt', sector:'Education · Egypt', result:'Teachers open an attendance session in one click from their dashboard.', categories:['Client systems'], href:'#contact', image:'/media/gcc-attendance-qr/subject-desktop.webp', imageAlt:'Teacher dashboard: one subject, its students and a one-click attendance session' },
+  { title:'Automated gold (XAUUSD) trading system, private trader, UAE', sector:'Trading · UAE', result:'Trades run with profit target, daily loss limit and capital controls built in.', categories:['Client systems'], href:'#contact', image:'/media/gold-trading-bot/risk-control-panel.webp', imageAlt:'Illustration: risk-control panel (demo data)' },
+  { title:'Governance tool, sports club, Saudi Arabia', sector:'Sports clubs · Saudi Arabia', result:'Governance evidence is mapped against the scoring rubric in one place.', categories:['Client systems'], href:'#contact', image:'/media/sports-club-ksa/governance-workspace.webp', imageAlt:'Illustration: governance evidence mapped against the scoring rubric (demo data)' },
+  { title:'AI studio for an events and exhibitions agency, UAE', sector:'Events & exhibitions · UAE', result:'One project brief feeds five workspaces, in Arabic and English.', categories:['Client systems'], href:'#contact', status:'Currently building', flow:['Project brief','Social content','Client proposal','Event plan','Stand concepts','Costing sheet'] },
+  // Marketing and content
+  { title:'Marketing for a software company, Kuwait', sector:'Software (POS & ERP) · Kuwait', result:'Content strategy and reels production now, with Meta ads management starting November 2026.', categories:['Marketing and content'], href:'#contact', flow:['Content strategy','Scripted reels','Meta ads (starting)'] },
+  { title:'Motion-graphics reels for client brands', sector:'Content production', result:'Reels produced with code: voice-over, screen recordings and animated graphics.', categories:['Marketing and content'], href:'#contact', image:'/project-visuals/remotion-animated-video-generator.webp', imageAlt:'Diagram: written brief, Remotion scenes, rendered video' },
+  { title:'Comment-to-DM automation', sector:'Instagram & Facebook · My own system', result:'Comment a keyword on a reel and the resource arrives in your DMs.', categories:['Marketing and content','My own tools'], href:'/n8n/ig-comment-responder', image:'/n8n/ig-comment-responder.svg', imageAlt:'n8n canvas of the Instagram comment-to-DM responder' },
+  { title:'LinkedIn post pipeline', sector:'LinkedIn · My own system', result:'Post ideas, posts and images for LinkedIn, generated automatically.', categories:['Marketing and content','My own tools'], href:'/n8n/linkedin-post-idea-gen', image:'/n8n/linkedin-post-idea-gen.svg', imageAlt:'n8n canvas of the LinkedIn idea and post generator' },
+  // My own tools
+  { title:'Viral Script Studio', sector:'Desktop app for Arabic creators', result:'Finds a creator’s standout videos, explains why they worked and writes a new script in Egyptian Arabic.', categories:['My own tools'], href:'#contact', flow:['Rank videos against usual views','Analyse why they worked','New script in Egyptian Arabic'] },
+  { title:'AI Radar', sector:'Personal AI news radar', result:'AI news from many sources, turned into Arabic briefings by Claude.', categories:['My own tools'], href:'#contact', flow:['RSS · GitHub Trending · Hacker News','Claude','Arabic briefings'] },
+  { title:'LinkedIn MCP server', sector:'Claude · MCP', result:'A self-built server that lets Claude act on my LinkedIn account.', categories:['My own tools'], href:'#contact', flow:['Claude','LinkedIn MCP server','LinkedIn account'] },
+  { title:'Claude reel editor', sector:'Claude Code · Video', result:'Raw clips become finished reels with Egyptian-Arabic captions, zooms, colour grade and motion graphics.', categories:['My own tools','Marketing and content'], href:'#contact', flow:['Raw clips','Claude Code edit','Finished reel'] },
+  { title:'LinkedIn job bot', sector:'Job search automation', result:'Remote jobs are scored against your skills daily and the best ones sent to Telegram.', categories:['My own tools'], href:'#contact', flow:['Daily LinkedIn search','Score against your skills','Best jobs to Telegram'] },
+  { title:'MCQ Lab', sector:'Study tool', result:'Lecture PDFs become multiple-choice questions, with every wrong answer explained from the source page.', categories:['My own tools'], href:'#contact', flow:['Lecture PDF','Multiple-choice questions','Answers explained with the source page'] },
 ];
 
 export const socialPages = [
   { name:'Serenoil', description:'Natural oils brand, Egypt', status:'Managing now', links:[['Instagram','https://www.instagram.com/serenoil/']] },
-  { name:'Steven Tawfik', description:'Founder brand: content, ads and AI video', status:'Managing now', links:[['Instagram','https://www.instagram.com/steventawfik/'],['Facebook','https://www.facebook.com/steven.tawfik']] },
+  { name:'Steven Tawfik', description:'Founder brand: content, ads and AI video', status:'Managing now', links:[['Instagram','https://www.instagram.com/steventawfik'],['Facebook','https://www.facebook.com/profile.php?id=61592631208307']] },
   { name:'Dream Tours', description:'Red Sea travel company', status:'Starting November 2026', links:[['Instagram','https://www.instagram.com/dream_toursholiday'],['Facebook','https://www.facebook.com/profile.php?id=61594069437259']] },
-  { name:'Civara', description:'Clothing brand, Egypt', status:'Starting December 2026', links:[['Instagram','https://www.instagram.com/civara.eg/']] },
 ] as const;
 
 export const foundersLab = [
@@ -48,35 +58,64 @@ export const contact = {
   whatsapp: 'https://wa.me/201200717135',
 };
 
+// Links from the platform source of truth (PLATFORM-CLAUDE.md "Links").
+export const links = {
+  instagram: 'https://www.instagram.com/steventawfik',
+  facebook: 'https://www.facebook.com/profile.php?id=61592631208307',
+  youtube: 'https://www.youtube.com/@stevenayman9818',
+  linkedin: 'https://www.linkedin.com/in/steven-ayman-tawfik-484119224',
+  github: 'https://github.com/stevenayman70',
+  vida: 'https://getvidaai.com',
+  serenoil: 'https://serenoil.com',
+  whatsapp: 'https://wa.me/201200717135',
+};
+
+export const socialLinks: [string, string][] = [
+  ['Instagram', links.instagram],
+  ['Facebook', links.facebook],
+  ['YouTube', links.youtube],
+  ['LinkedIn', links.linkedin],
+  ['GitHub', links.github],
+];
+
 export const aboutFacts: [string, string][] = [
-  ['Based in', 'Hurghada, Egypt'],
-  ['Focus', 'Agentic AI & workflow automation'],
-  ['Currently', 'CEO of Vida AI agency'],
+  ['Based in', 'Egypt'],
+  ['Focus', 'AI agents, RAG & workflow automation'],
+  ['Currently', 'Founder of Vida AI'],
 ];
 
 export const credentials: [string, string][] = [
-  ['Education', 'E-JUST · Faculty of Engineering'],
-  ['Master’s degree', 'Master of Engineering · Graduating 2027'],
-  ['Performance', 'A+ · CGPA 3.83 / 4.00'],
+  ['Trained', 'Students from 4 countries'],
   ['Languages', 'Arabic · English'],
 ];
 
+// One short credibility line; kept low on the page, never the headline.
+export const background = 'Mechatronics Engineer · Teaching Assistant at E-JUST · Master’s in progress · IEEE CoDIT 2026 paper';
+
+// Anthropic certificates with their public verification links.
+export const certificates = [
+  { name: 'Claude 101', url: 'https://verify.skilljar.com/c/i93rizafhiqi' },
+  { name: 'Introduction to Claude Cowork', url: 'https://verify.skilljar.com/c/bktg4n77i8a5' },
+  { name: 'AI Fluency: Framework & Foundations', url: 'https://verify.skilljar.com/c/ybj2wivncbw7' },
+  { name: 'AI Fluency for Educators', url: 'https://verify.skilljar.com/c/w3cj7n3xvy7s' },
+  { name: 'AI Fluency for Small Businesses', url: 'https://verify.skilljar.com/c/jddwpjb6szws' },
+];
+
 export const roles = [
-  { period: 'Aug 2026 — Present', title: 'Founder & AI Automation Specialist', company: 'Vida AI', meta: 'Self-employed · Hurghada, Egypt · Remote', copy: 'Building intelligent automation products and AI systems that turn complex, repetitive work into dependable workflows.', current: true },
-  { period: 'Sep 2026 — Present', title: 'Automation Specialist', company: 'Daxuen Ltd', meta: 'Automation', copy: 'Designing, building and maintaining the automation workflows and AI systems that run Daxuen’s day-to-day operations.', current: true },
-  { period: 'Jun 2026 — Present', title: 'AI Marketing Intern', company: 'FlyRank AI', meta: 'Internship · Cairo, Egypt · Remote', copy: 'Working at the intersection of artificial intelligence and marketing, building practical experience with AI-powered growth systems.', current: true },
-  { period: 'Oct 2025 — Present', title: 'AI Systems Engineer', company: 'Serenoil', meta: 'Freelance · Cairo, Egypt · Hybrid', copy: 'Designing and maintaining the AI systems that support Serenoil’s customer operations, commerce workflows and internal processes.', current: true },
-  { period: '2025 — Present', title: 'Founder', company: 'Serenoil', meta: 'Egyptian organic skincare brand', copy: 'Founded a premium Egyptian brand specializing in cold-pressed jojoba oil, and designed its identity, product experience and complete commerce website.', current: true },
-  { period: '2025 — Aug 2026', title: 'Automation Developer', company: 'Serenoil', meta: 'AI commerce operations', copy: 'Built a complete AI automation stack from scratch, reducing manual operations and allowing routine business tasks to run autonomously.', current: false },
-  { period: '2020 — Present', title: 'AI & Technology Content Creator', company: 'Steven Tawfik · YouTube', meta: 'Independent creator', copy: 'Create technical videos and tutorials about AI tools, Claude AI, Claude Code and practical technology workflows.', current: true },
+  { period: 'Aug 2026 — Present', title: 'Founder', company: 'Vida AI', meta: 'AI automation agency · Egypt · getvidaai.com', copy: 'Building AI agents and automation systems that turn complex, repetitive work into dependable workflows for businesses.', current: true },
+  { period: 'Sep 2026 — Present', title: 'AI Automation Specialist', company: 'UK clothing brand', meta: 'Remote · Project-based', copy: 'Designing, building and maintaining the AI customer-support agents and automation systems behind the brand’s day-to-day operations.', current: true },
+  { period: '2025 — Present', title: 'Founder', company: 'Serenoil', meta: 'Cold-pressed jojoba oil e-commerce brand · serenoil.com', copy: 'Founded the brand, built its website and the full automation stack behind it. Serenoil doubles as my live automation case study.', current: true },
+  { period: 'Ongoing', title: 'Claude & AI Trainer', company: 'GCC & Egypt', meta: '1:1 sessions and live courses', copy: 'Teaching professionals across the GCC and Egypt to use Claude in their own work, with students from 4 countries.', current: true },
+  { period: 'Ongoing', title: 'Marketing & Growth Partner', company: 'Software company, Kuwait', meta: 'Meta ads · Content strategy · Reels', copy: 'Content strategy and reels production for a software company in Kuwait, with Meta ads management starting November 2026.', current: true },
+  { period: '2020 — Present', title: 'AI Content Creator', company: 'Steven Tawfik', meta: 'YouTube · Instagram · Facebook', copy: 'Creating videos and tutorials on AI tools, Claude and practical AI workflows for an Arabic and English audience.', current: true },
 ];
 
 // First three tools per layer are shown on the compact card; the rest appear on hover.
 export const toolkit: [string, string[]][] = [
-  ['AI & reasoning', ['Claude API', 'Claude Code', 'OpenAI', 'Codex', 'OpenRouter · DeepSeek', 'LangChain agents', 'Multi-agent systems', 'RAG', 'Claude Vision']],
-  ['Automation & orchestration', ['n8n', 'Make', 'Webhooks', 'Scheduled jobs', 'Playwright', 'Web scraping', 'Netlify Functions']],
+  ['AI & reasoning', ['Claude API', 'Claude Code', 'OpenAI', 'MCP servers', 'Codex', 'OpenRouter · DeepSeek', 'LangChain agents', 'Multi-agent systems', 'RAG', 'Claude Vision']],
+  ['Automation & orchestration', ['n8n', 'Make', 'Webhooks', 'Scheduled jobs', 'Playwright', 'Web scraping', 'Composio', 'Apify']],
   ['Meta & social', ['Meta Graph API', 'Meta Ads Manager', 'Comment-to-DM flows', 'Instagram API', 'Instagram webhooks', 'Facebook webhooks']],
   ['Messaging channels', ['WhatsApp Business API', 'Telegram Bot API', 'Gmail API', 'Evolution API', 'EmailJS']],
   ['Data & knowledge', ['Supabase', 'Pinecone', 'Google Sheets', 'Postgres', 'pgvector', 'OpenAI Embeddings', 'Google Drive', 'Google Calendar', 'Notion API & MCP']],
-  ['Growth, commerce & product', ['Next.js', 'Paymob', 'LinkedIn Sales Navigator', 'Instantly', 'AnyMailFinder', 'Bosta API', 'React', 'TypeScript', 'Python', 'Node.js', 'Remotion', 'FFmpeg']],
+  ['Growth, commerce & product', ['Next.js', 'Paymob', 'Cloudflare', 'Bosta API', 'HubSpot', 'LinkedIn Sales Navigator', 'Instantly', 'AnyMailFinder', 'React', 'TypeScript', 'Python', 'Node.js', 'MetaTrader 5 (MQL5)', 'Remotion', 'FFmpeg']],
 ];
